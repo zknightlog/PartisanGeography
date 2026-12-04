@@ -1,8 +1,24 @@
+# =============================================================================
+# 05_build_panel.R
+# Stage 5: 	assemble the unit-by-election panel (7 elections, 2000-2024), add
+# 			exposure-by-year interactions (2000 = base), and write a data dictionary.
+# Inputs: 	Stage 2: returns_unit_year.rds
+# 			Stage 3: covariates_main.rds, covariates_partI.rds
+# 			Stage 4: exposure_unit.rds
+# Outputs: 	scripts/script_tests/script_test_output/panel_main.{rds,csv}
+#			scripts/script_tests/script_test_output/panel_partI.{rds,csv}
+#			scripts/script_tests/script_test_output/panel_dictionary.csv
+#			scripts/script_tests/script_test_output/qa_stage5.txt
+# Note:		No outcome-by-exposure numbers are computed here. The 2024 test is not
+# 			looked at until the pre-specification memo (Stage 7) is committed.
+# =============================================================================
 library(dplyr)
 library(tidyr)
 library(readr)
 library(tibble)
 library(here)
+
+# ---- vars and paths ----------------------------------------------------------
 
 out_dir <- here("02_intermediate")
 
@@ -20,6 +36,7 @@ years_main <- c(2000L, 2004L, 2008L, 2012L, 2016L, 2020L, 2024L)
 years_part1 <- c(2000L, 2004L, 2008L, 2012L, 2016L, 2020L)
 base_year <- 2000L
 
+# cols from each input
 returns_cols <- c("fips_unit", "year", "dem", "rep", "two_party", "mit_totalvotes",
                   "r_share", "d_share", "r_margin", "d_r_share", "nat_r_share",
                   "resid_swing")
@@ -37,9 +54,12 @@ exposure_cols <- c("fips_unit", "state_po", "czone", "exposure", "instrument",
                    "manuf_share", "votes_2000", "has_exposure", "missing_reason",
                    "z_exposure", "z_instrument", "z_manuf_share")
 
+# part 1 + grad share
 core_covariates <- c("poverty_rate", "log_median_income", "log_pop", "log_density",
                      "college_share", "grad_share", "pct_nh_white", "pct_black",
                      "pct_hispanic", "median_age")
+
+# ---- Logs and helpers ----------------------------------------------------------
 
 start_qa_log <- function(path) {
 	write_lines(c("Stage 5 QA log",
@@ -60,6 +80,7 @@ log_qa <- function(title, x = NULL, path = paths$qa_log) {
 	invisible(x)
 }
 
+# check for multiplied rows
 check_unique_key <- function(df, key, label) {
 	n_dup <- df |>
 		count(across(all_of(key))) |>
@@ -69,7 +90,9 @@ check_unique_key <- function(df, key, label) {
 	invisible(df)
 }
 
+# ---- Step 1: load the inputs -------------------------------------------------------
 
+# store as int
 load_returns <- function(path) {
 	readRDS(path) |>
 		filter(in_sample == 1) |>
@@ -118,12 +141,14 @@ check_inputs <- function(returns, covs, expo) {
         	summarize(disagree = sum(state_po != state_expo)))
 }
 
+# ---- Step 2: build the panel --------------------------------------------------------
 
-
+# frame fix for missing years
 build_frame <- function(expo, years) {
 	expand_grid(fips_unit = expo$fips_unit, year = years)
 }
 
+# time invar 2000 values for hetero split/post period slope
 make_baseline <- function(covs) {
 	covs |>
 		filter(year == base_year) |>
@@ -135,7 +160,7 @@ make_baseline <- function(covs) {
 		mutate(majority_white_2000 = as.integer(pct_nh_white_2000 > 50))
 }
 
-
+# expo election dummies
 add_year_interactions <- function(panel, var, prefix, years) {
 	for (y in setdiff(years, base_year)) {
 		panel[[paste0(prefix, "_x", y)]] <- panel[[var]] * (panel$year == y)
@@ -166,11 +191,13 @@ build_panel <- function(returns, covs, expo, years) {
 		relocate(fips_unit, state_po, year, czone) |>
 		arrange(fips_unit, year)
 
+	# can only add if key == key
 	if (nrow(panel) != nrow(frame)) stop("Join changed the row count: ", nrow(panel), " vs ", nrow(frame))
 	check_unique_key(panel, c("fips_unit", "year"), "panel")
 	panel
 }
 
+# ---- Step 3: checks ------------------------------------------------------------------
 
 coverage_by_year <- function(panel) {
 	panel |>
@@ -183,7 +210,7 @@ coverage_by_year <- function(panel) {
 	
 }
 
-
+# incomplete explain
 incomplete_rows <- function(panel) {
 	panel |>
 		filter(complete == 0) |>
@@ -197,6 +224,7 @@ incomplete_rows <- function(panel) {
 		arrange(reason, fips_unit)
 }
 
+# interaction should = z_expo in its own and 0 in others
 check_interactions <- function(panel, years) {
    d <- filter(panel, has_exposure == 1)
 		bind_rows(lapply(setdiff(years, base_year), \(y) {
@@ -208,7 +236,7 @@ check_interactions <- function(panel, years) {
 		}))
 }
 
-
+# exposure is tim invariant so shouldn't vary
 check_time_invariant <- function(panel) {
 	panel |>
 		filter(has_exposure == 1) |>
@@ -217,7 +245,7 @@ check_time_invariant <- function(panel) {
 		summarize(across(-fips_unit, \(x) sum(x > 1)))
 }
 
-
+# part 1 version should only cover 2000-2020
 compare_part1_sample <- function(panel_part1) {
 	tibble(	rows = nrow(panel_part1),
 			complete_rows = sum(panel_part1$complete),
@@ -229,7 +257,7 @@ compare_part1_sample <- function(panel_part1) {
 			part1_units = 3045L)
 }
 
-
+# ---- Data dictionary -------------------------------------------------------------------
 
 make_dictionary <- function(years) {
 	nhgis_rule 	<- "Mapping (2000 = Census 2000 ... 2024 = ACS 2020-24)"
@@ -311,12 +339,13 @@ make_dictionary <- function(years) {
 	bind_rows(base_vars, interaction_years, flag_vars)
 }
 
-
+# all columns should be in dict.
 check_dictionary <- function(panel, dictionary) {
 	tibble(	in_panel_not_dict = paste(setdiff(names(panel), dictionary$variable), collapse = " "),
 			in_dict_not_panel = paste(setdiff(dictionary$variable, names(panel)), collapse = " "))
 }
 
+# ---- Save ----------------------------------------------------------------------------
 
 save_outputs <- function(panel_main, panel_part1, dictionary, out_dir) {
 	dir.create(out_dir, FALSE, TRUE)
@@ -329,18 +358,21 @@ save_outputs <- function(panel_main, panel_part1, dictionary, out_dir) {
 			nrow(panel_part1), " rows) to ", out_dir)
 }
 
-
+# =============================================================================
+# Run
+# =============================================================================
 
 dir.create(paths$out_dir, FALSE, TRUE)
 start_qa_log(paths$qa_log)
 
+#step 1
 returns 	<- load_returns(paths$returns)
 covs_main 	<- load_covariates(paths$covs_main)
 covs_part1 	<- load_covariates(paths$covs_part1)
 expo 		<- load_exposure(paths$exposure)
 check_inputs(returns, covs_main, expo)
 
-
+# step 2
 panel_main 	<- build_panel(returns, covs_main, expo, years_main)
 panel_part1 <- build_panel(returns, covs_part1, expo, years_part1)
 log_qa(paste0("2. panel_main: ", nrow(panel_main), " rows = ",
@@ -349,7 +381,7 @@ log_qa(paste0("2. panel_main: ", nrow(panel_main), " rows = ",
 log_qa(paste0("2. panel_part1: ", nrow(panel_part1), " rows = ",
 				n_distinct(panel_part1$fips_unit), " units x ", length(years_part1), " elections; "))
 
-
+# Step 3
 log_qa("3a. Coverage by year, panel_main", coverage_by_year(panel_main))
 log_qa("3b. Incomplete unit-years, panel_main", incomplete_rows(panel_main))
 log_qa("3c. Interaction columns (TRUE expected)", check_interactions(panel_main, years_main))
