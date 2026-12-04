@@ -172,11 +172,16 @@ both <- expo |>
 		mutate(ratio = votes_2000 / mit_totalvotes)
 
 	list(
-	summary = tibble(units = nrow(both),
-					corr = round(cor(both$votes_2000, both$mit_totalvotes, 6),
-					ratio_p01 = round(quantile(both$ratio, 0.01), 4),
-					ratio_median = round(median(both$ratio, 0.99), 4),
-					ratio_p99 = round(quantile(both$ratio, 0.99), 4),
-					off_by_over_5pct = sum(abs(both$ratio - 1) > 0.05)),
-					))		
+	summary = tibble(units 			  = nrow(both),
+					 corr		 	  = round(cor(both$votes_2000, both$mit_totalvotes, 6),
+					 ratio_p01 		  = round(quantile(both$ratio, 0.01), 4),
+					 ratio_median 	  = round(median(both$ratio), 4),
+					 ratio_p99 		  = round(quantile(both$ratio, 0.99), 4),
+					 off_by_over_5pct = sum(abs(both$ratio - 1) > 0.05)),
+	outliers = both |>
+		filter(abs(ratio - 1) > 0.05) |>
+		select(fips_unit, state_po, votes_2000, mit_totalvotes, ratio) |>
+		arrange(desc(abs(ratio - 1)))
+	)
 }
+
