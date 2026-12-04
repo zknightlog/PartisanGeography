@@ -5,10 +5,10 @@
 # Inputs: 	Stage 2: returns_unit_year.rds
 # 			Stage 3: covariates_main.rds, covariates_partI.rds
 # 			Stage 4: exposure_unit.rds
-# Outputs: 	scripts/script_tests/script_test_output/panel_main.{rds,csv}
-#			scripts/script_tests/script_test_output/panel_partI.{rds,csv}
-#			scripts/script_tests/script_test_output/panel_dictionary.csv
-#			scripts/script_tests/script_test_output/qa_stage5.txt
+# Outputs: 	03_analysis/panel_main.{rds,csv}
+#			03_analysis/panel_partI.{rds,csv}
+#			03_analysis/panel_dictionary.csv
+#			00_admin/qa_stage5.txt
 # Note:		No outcome-by-exposure numbers are computed here. The 2024 test is not
 # 			looked at until the pre-specification memo (Stage 7) is committed.
 # =============================================================================
@@ -20,7 +20,7 @@ library(here)
 
 # ---- vars and paths ----------------------------------------------------------
 
-out_dir <- here("02_intermediate")
+out_dir <- here("03_analysis")
 
 paths <- list(
 	returns  	= here("02_intermediate", "returns_unit_year.rds"),
