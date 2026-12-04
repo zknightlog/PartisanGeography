@@ -114,9 +114,9 @@ read_adh <- function(path) {
 check_adh <- function(adh) {
   	log_qa("1. Autor et al. file: rows, duplicates, missing values",
 			tibble(rows	  = nrow(adh),
-					dup_fips  = sum(duplicated(adh$fips)),
-					n_czones  = n_distinct(adh$czone),
-					!!!map(adh[names(adh_vars)], \(x) sum(is.na(x)))))
+				   dup_fips  = sum(duplicated(adh$fips)),
+				   n_czones  = n_distinct(adh$czone),
+				   !!!map(adh[names(adh_vars)], \(x) sum(is.na(x)))))
 
 
 	log_qa("1. Largest within_commuting-zone SD (0 = constant within CZ)",
@@ -227,14 +227,15 @@ compare_to_part1 <- function(expo, part1_path, lookup) {
 				  "; matched in part1: ", nrow(matched)))
 
 	map(z_vars, \(v) {
-		a <- matched[[v]]
-		b <- matched[[paste0("part1_", v)]]
+		a  <- matched[[v]]
+		b  <- matched[[paste0(v, ".p1")]]
 		ok <- !is.na(a) & !is.na(b)
-		tibble(var = v,
-			   corr = sum(ok),
-			   exact_1e6 = sum(abs(a[ok] - b[ok]) < 1e-6),
-			   max_abs_diff = signif(max(abs(a[ok] - b[ok])), 4),
-			   na_in_part1 = sum(!is.na(a) & is.na(b)))
+		tibble(var          = v,
+           n            = sum(ok),
+           corr         = round(cor(a[ok], b[ok]), 6),
+           exact_1e6    = sum(abs(a[ok] - b[ok]) < 1e-6),
+           max_abs_diff = signif(max(abs(a[ok] - b[ok])), 4),
+           na_in_part1  = sum(!is.na(a) & is.na(b)))
 	}) |>
 		list_rbind()
 }
@@ -249,7 +250,7 @@ first_stage_check <- function(expo) {
 			   n     = nobs(fit),
 			   slope = round(coef(fit)[["z_instrument"]], 4),
 			   r2    = round(s$r.squared, 4),
-			   F     = round(s$fstatistic[[value]], 1))
+			   F     = round(s$fstatistic[["value"]], 1))
 	}
 	bind_rows(
 		fit_one(NULL, "unweighted"),

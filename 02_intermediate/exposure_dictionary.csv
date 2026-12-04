@@ -1,0 +1,15 @@
+variable,description,source
+fips_unit,Stage 2 analysis unit FIPS code,Stage 2: geo_unit_crosswalk.csv
+state_po,State postal code,Stage 2
+n_counties,Autor et al. counties folded into the unit,Derived
+n_czones,Number of commuting zones among those counties,Derived
+czone,Commuting zone with the largest 2000 votes in the unit,Autor et al. czone
+exposure,"Trade exposure (change in imports from China, 2000-2008) ($1,000)",Autor et al. d_imp_usch_pd_0008
+instrument,"Same change for other high income countries, lagged employment",Autor et al. d_imp_otch_lag_pd_0008
+manuf_share,Manufacturing share of employment (2000),Autor et al. l_shind_manuf_cbp
+votes_2000,Total votes in the 2000 presidential election,Autor et al. totvote_2000pres
+has_exposure,1 if the unit has exposure data in Autor et al.,Derived
+missing_reason,Reason for missing exposure data (if applicable),Derived
+z_exposure,Standardized trade exposure (z-score),Derived
+z_instrument,Standardized instrument for trade exposure (z-score),Derived
+z_manuf_share,Standardized manufacturing share of employment (z-score),Derived

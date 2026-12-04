@@ -1,0 +1,135 @@
+Stage 4 QA log
+Run: 2026-12-03 21:04:41
+
+## 1. Autor et al. file: rows, duplicates, missing values
+# A tibble: 1 × 8
+   rows dup_fips n_czones czone exposure instrument manuf_share votes_2000
+  <int>    <int>    <int> <int>    <int>      <int>       <int>      <int>
+1  3107        0      722     0        0          0           0          0
+
+## 1. Largest within_commuting-zone SD (0 = constant within CZ)
+# A tibble: 1 × 3
+  exposure instrument manuf_share
+     <dbl>      <dbl>       <dbl>
+1        0          0           0
+
+## 2. Combined units: counties and commuting zones
+# A tibble: 23 × 4
+   fips_unit n_counties n_czones czone
+   <chr>          <int>    <int> <dbl>
+ 1 51953              2        1   100
+ 2 51939              2        1   500
+ 3 51913              2        1   602
+ 4 51911              2        1  2300
+ 5 51918              3        1  2400
+ 6 51958              2        1  2500
+ 7 51923              2        1  2600
+ 8 51955              2        1 11203
+ 9 51903              2        1 17300
+10 51921              2        1 17502
+11 51929              2        1   402
+12 51941              2        1  2400
+13 51949              2        1  2500
+14 51931              2        1  2500
+15 51951              2        1 11301
+16 51919              3        1 11304
+17 51942              3        1 11304
+18 51944              2        1 16600
+19 51933              2        1 16600
+20 51947              2        1 17200
+21 51907              3        1 17300
+22 51945              3        1 17300
+23 51901              2        1 17600
+
+## 3. Sample units: 3084; with exposure: 3079
+
+## 3. Sample units without exposure
+# A tibble: 5 × 4
+  fips_unit state_po n_czones
+  <chr>     <chr>       <int>
+1 08014     CO             NA
+2 15001     HI             NA
+3 15003     HI             NA
+4 15007     HI             NA
+5 15009     HI             NA
+  missing_reason                                                 
+  <chr>                                                          
+1 Broomfield CO created 2001; not in the Autor et al. county file
+2 Hawaii not in the Autor et al. county file                     
+3 Hawaii not in the Autor et al. county file                     
+4 Hawaii not in the Autor et al. county file                     
+5 Hawaii not in the Autor et al. county file                     
+
+## 3. Autor et al. counties not in the sample
+# A tibble: 0 × 2
+# ℹ 2 variables: fips_unit <chr>, votes_2000 <dbl>
+
+## 4. Scale used for z-scores
+# A tibble: 3 × 3
+  var          mean    sd
+  <chr>       <dbl> <dbl>
+1 exposure    0.992 0.808
+2 instrument  1.20  0.948
+3 manuf_share 0.196 0.101
+
+## 4. Distribution, standardized
+# A tibble: 12 × 2
+   name                 value
+   <chr>                <dbl>
+ 1 exposure_min        -0.592
+ 2 exposure_median      0.827
+ 3 exposure_max         7.24 
+ 4 z_exposure_min      -1.96 
+ 5 z_exposure_median   -0.203
+ 6 z_exposure_max       7.74 
+ 7 instrument_min      -0.426
+ 8 instrument_median    0.992
+ 9 instrument_max       6.37 
+10 z_instrument_min    -1.71 
+11 z_instrument_median -0.217
+12 z_instrument_max     5.46 
+
+## 5a. Autor 2000 votes vs. MIT 2000 total votes
+# A tibble: 1 × 6
+  units  corr ratio_p01 ratio_median ratio_p99 off_by_over_5pct
+  <int> <dbl>     <dbl>        <dbl>     <dbl>            <int>
+1  3079     1         1            1      1.00                1
+
+## 5a. Units where they differ by > 5%
+# A tibble: 1 × 5
+  fips_unit state_po votes_2000 mit_totalvotes ratio
+  <chr>     <chr>         <dbl>          <dbl> <dbl>
+1 51019     VA            26149          28590 0.915
+
+## 5a. Note
+Bedford VA (51019): the Autor et al. file has no row for Bedford City (51515), which
+MIT folds into Bedford County, so the Autor 2000 weight is about 2,400 votes short.
+Exposure is unaffected. Autor weight is unchanged.
+
+## 5b. Single-county units with exposure: 3056; matched in part1: 3056
+
+## 5b. Match to Part 1 panel (single counties only)
+# A tibble: 3 × 6
+  var             n  corr exact_1e6 max_abs_diff na_in_part1
+  <chr>       <int> <dbl>     <int>        <dbl>       <int>
+1 exposure     3055     1      3055     4.44e-16           1
+2 instrument   3055     1      3055     8.88e-16           1
+3 manuf_share  3055     1      3055     0                  1
+
+## 5b. Note
+The one na_in_part1 unit is Miami-Dade (12086). Part 1 merged the Autor file on
+current FIPS, but the Autor file uses the old Dade code (12025), so Part 1 has no
+exposure for Miami-Dade in any year and Model 3 removed it from the sample. Part 2 recodes it.
+
+## 5c. Instrument relevance (diagnostic; Stage 8 runs the actual first stage)
+# A tibble: 2 × 5
+  spec                       n slope    r2     F
+  <chr>                  <int> <dbl> <dbl> <dbl>
+1 unweighted              3079 0.748 0.560 3917.
+2 weighted by 2000 votes  3079 0.759 0.580 4240.
+
+## 5d. Clustering: states vs commuting zones
+# A tibble: 1 × 4
+  units states czones czones_cross_state
+  <int>  <int>  <int>              <int>
+1  3079     49    722                137
