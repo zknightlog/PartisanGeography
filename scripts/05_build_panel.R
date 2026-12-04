@@ -316,3 +316,56 @@ check_dictionary <- function(panel, dictionary) {
 	tibble(	in_panel_not_dict = paste(setdiff(names(panel), dictionary$variable), collapse = " "),
 			in_dict_not_panel = paste(setdiff(dictionary$variable, names(panel)), collapse = " "))
 }
+
+
+save_outputs <- function(panel_main, panel_part1, dictionary, out_dir) {
+	dir.create(out_dir, FALSE, TRUE)
+	write_rds(panel_main, file.path(out_dir, "panel_main.rds"))
+	write_csv(panel_main, file.path(out_dir, "panel_main.csv"))
+	write_rds(panel_part1, file.path(out_dir, "panel_par1.rds"))
+	write_csv(panel_part1, file.path(out_dir, "panel_par1.csv"))
+	write_csv(dictionary, file.path(out_dir, "panel_dictionary.csv"))
+	message("Saved panel_main (", nrow(panel_main), " rows) and panel_part1 (",
+			nrow(panel_part1), " rows) to ", out_dir)
+}
+
+
+
+dir.create(paths$out_dir, FALSE, TRUE)
+start_qa_log(paths$qa_log)
+
+returns 	<- load_returns(paths$returns)
+covs_main 	<- load_covariates(paths$covs_main)
+covs_part1 	<- load_covariates(paths$covs_part1)
+expo 		<- 	load_exposure(paths$exposure)
+check_inputs(returns, covs_main, expo)
+
+
+panel_main 	<- build_panel(returns, covs_main, expo, years_main)
+panel_part1 <- build_panel(returns, covs_part1, expo, years_part1)
+log_qa(paste0("2. panel_main: ", nrow(panel_main), " rows = ",
+				n_distinct(panel_main$fips_unit), " units x ", length(years_main), " elections; ",
+				ncol(panel_main), " columns"))
+log_qa(paste0("2. panel_part1: ", nrow(panel_part1), " rows = ",
+				n_distinct(panel_part1$fips_unit), " units x ", length(years_part1), " elections; "))
+
+
+log_qa("3a. Coverage by year, panel_main", coverage_by_year(panel_main))
+log_qa("3b. Incomplete unit-years, panel_main", incomplete_rows(panel_main))
+log_qa("3c. Interaction columns (TRUE expected)", check_interactions(panel_main, years_main))
+log_qa("3d. Units where a time-invariant column varies (0 expected)",
+		check_time_invariant(panel_main))
+log_qa("3e. Conecticut carried rows", panel_main |>
+		filter(ct_carried == 1) |>
+		count(year, name = "rows"))
+log_qa("3f. Sample size against Part 1 Model 3", compare_part1_sample(panel_part1))
+log_qa("3f. Note", c(
+		"Part 2 units differ from Part 1 by design: Virginia is built on BEA combination",
+		"areas (Part 1 did not contain most VA rows), Miami-Dade now contains exposure (old",
+		"Dade code recoded in Stage 4), and Hawaii has no Autor et al. exposure. Stage 6",
+		"reconciles the samples by unit."))
+
+dictionary <- make_dictionary(years_main)
+log_qa("4. Dictionary vs panel columns (empty expected)", check_dictionary(panel_main, dictionary))
+
+save_outputs(panel_main, panel_part1, dictionary, paths$out_dir)
