@@ -28,7 +28,7 @@ paths <- list(
   crosswalk = here("02_intermediate", "geo_unit_crosswalk.csv"),
   part1     = here("01_raw", "part1", "Code", "panel_final.rds"),
   out_dir   = out_dir,
-  qa_log    = file.path(out_dir, "qa_stage4.txt")
+  qa_log    = file.path("00_admin", "qa_stage4.txt")
 )
 
 # Autor et al. columns to readable names
