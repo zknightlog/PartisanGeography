@@ -34,34 +34,35 @@ paths <- list(
 # Autor et al. columns to readable names
 adh_vars <- c(
   czone       = "czone",
-  exposure    = "d_imp_usch_pd_0008",
-  instrument  = "d_imp_otch_lag_pd_0008",
-  manuf_share = "l_shind_manuf_cbp",
-  votes_2000  = "totvote_2000pres"
+  exposure    = "d_imp_usch_pd_0008",       # change in Chinese imports per worker, 2000-2008
+  instrument  = "d_imp_otch_lag_pd_0008",   # same, other high-income countries (lagged employment)
+  manuf_share = "l_shind_manuf_cbp",        # manufacturing employment share, start of period
+  votes_2000  = "totvote_2000pres"          # total presidential votes, 2000
 )
 
+# old codes not in stage 2
 extra_unit_codes <- tribble(
-	~fips, ~unit, ~reason,
+	~fips,   ~unit,   ~reason,
 	"12025", "12086", "Dade County FL, old code (Miami-Dade)",
 	"46113", "46102", "Shannon County SD, old code (Oglala Lakota)"
 )
 	
-
+# reason for missing Autor data
 missing_reasons <- tribble(
 	~state_po, ~fips_unit, ~reason,
 	"HI", 		NA, 		"Hawaii not in the Autor et al. county file",
 	"CO", 		"08014", 	"Broomfield CO created 2001; not in the Autor et al. county file"
 )
 
-
+# variables to standardize
 z_vars <- c("exposure", "instrument", "manuf_share")
 
+# ---- Logs and helpers ----------------------------------------------------------
 
 start_qa_log <- function(path) {
 	write_lines(c("Stage 4 QA log", 
 				  paste("Run:", format(Sys.time(), "%Y-%m-%d %H:%M:%S"))), path)
 }
-
 
 log_qa <- function(title, x = NULL, path = paths$qa_log) {
 	if (is.null(x)) {
@@ -77,15 +78,14 @@ log_qa <- function(title, x = NULL, path = paths$qa_log) {
 }
 
 
+# skips pairs where value or weight na
 weighted_mean <- function(x, w) {
   ok <- !is.na(x) & !is.na(w)
   if (!any(ok)) return(NA_real_)
   sum(x[ok] * w[ok]) / sum(w[ok])
 }
 
-
 zscore <- function(x) (x - mean(x, na.rm = TRUE)) / sd(x, na.rm = TRUE)
-
 
 make_unit_lookup <- function(crosswalk_path, extra) {
 	read_csv(crosswalk_path, col_types = cols(.default = col_character())) |>
@@ -93,13 +93,15 @@ make_unit_lookup <- function(crosswalk_path, extra) {
 		bind_rows(select(extra, fips, unit))
 }
 
-
+# counties not in lookup added to sep unit
 add_unit <- function(df, lookup) {
 	df |>
 		left_join(lookup, join_by(fips)) |>
 		mutate(fips_unit = coalesce(unit, fips)) |>
 		select(-unit)
 }
+
+# ---- Step 1: read the Autor et al. county file -----------------------------------
 
 
 read_adh <- function(path) {
@@ -109,22 +111,21 @@ read_adh <- function(path) {
 				!!!syms(adh_vars))
 }
 
-
 check_adh <- function(adh) {
-  log_qa("1. Autor et al. file: rows, duplicates, missing values",
-		 tibble(rows	  = nrow(adh),
-				dup_fips  = sum(duplicated(adh$fips)),
-				n_czones  = n_distinct(adh$czone),
-				!!!map(adh[names(adh_vars)], \(x) sum(is.na(x)))))
+  	log_qa("1. Autor et al. file: rows, duplicates, missing values",
+			tibble(rows	  = nrow(adh),
+					dup_fips  = sum(duplicated(adh$fips)),
+					n_czones  = n_distinct(adh$czone),
+					!!!map(adh[names(adh_vars)], \(x) sum(is.na(x)))))
 
 
-log_qa("1. Largest within_commuting-zone SD (0 = constant within CZ)",
-		 adh |>
-			summarize(across(all_of(z_vars), sd), .by = czone) |>
-			summarize(across(all_of(z_vars), \(x) max(x, na.rm = TRUE))))
+	log_qa("1. Largest within_commuting-zone SD (0 = constant within CZ)",
+			adh |>
+				summarize(across(all_of(z_vars), sd), .by = czone) |>
+				summarize(across(all_of(z_vars), \(x) max(x, na.rm = TRUE))))
 }
 
-
+# ---- Step 2: aggregate to analysis units -------------------------------------------
 
 adh_to_units <- function(adh, lookup) {
 	adh |>
@@ -139,6 +140,7 @@ adh_to_units <- function(adh, lookup) {
 		)
 }
 
+# ---- Step 3: attach to the Stage 2 sample ---------------------------------------------
 
 load_sample_units <- function(path) {
 	readRDS(path) |>
@@ -160,6 +162,7 @@ attach_exposure <- function(units, adh_u, reasons) {
 		select(-reason_st, -reason_unit)
 }
 
+# ---- Step 4: standardize -----------------------------------------------------------
 
 
 standardize_exposure <- function(expo) {
@@ -176,6 +179,9 @@ standardize_exposure <- function(expo) {
 	)
 }
 
+# ---- Step 5: checks ------------------------------------------------------------------
+
+# Autor 2000 votes against MIT 2000 total votes
 compare_votes <- function(expo, returns_path) {
 	mit_2000 <- readRDS(returns_path) |>
 		filter(year == 2000L, in_sample == 1) |>
@@ -201,7 +207,7 @@ compare_votes <- function(expo, returns_path) {
 }
 
 
-
+# Part 1 has same vars, single counties should match fips also through same lookup
 compare_to_part1 <- function(expo, part1_path, lookup) {
 	part1 <- readRDS(part1_path) |>
 		suppressWarnings() |>
@@ -233,7 +239,7 @@ compare_to_part1 <- function(expo, part1_path, lookup) {
 		list_rbind()
 }
 
-
+# Diagnostic check, real and controls in Stage 8
 first_stage_check <- function(expo) {
 	d <- filter(expo, has_exposure == 1)
 	fit_one <- function(w, label) {
@@ -251,6 +257,8 @@ first_stage_check <- function(expo) {
 	)
 }
 
+# States vs commuting zones.
+
 cluster_summary <- function(expo) {
 	d <- filter(expo, has_exposure == 1)
 	tibble(units 			  = nrow(d),
@@ -262,7 +270,7 @@ cluster_summary <- function(expo) {
 			nrow())
 }
 
-
+# ---- Save ----------------------------------------------------------------------------
 
 make_dictionary <- function() {
 	tribble(
@@ -293,6 +301,9 @@ save_outputs <- function(expo, dictionary, out_dir) {
 	message("Saved exposure_unit (", nrow(expo), " rows) to ", out_dir)
 }
 
+# =============================================================================
+# Run
+# =============================================================================
 
 dir.create(paths$out_dir, showWarnings = FALSE, recursive = TRUE)
 start_qa_log(paths$qa_log)
