@@ -1,7 +1,6 @@
 00_admin/*
 01_raw/*/*
 !01_raw/*/README.md
-02_intermediate/*
 .RData
 .Rhistory
 .Rproj.user/
