@@ -5,9 +5,9 @@
 # Inputs : Autor, Dorn, Hanson, and Majlesi (2020) county file, president_2000_2016.dta
 # 		   Stage 2: returns_unit_year.rds, geo_unit_crosswalk.csv
 # 		   Part 1 panel for check: panel_final.rds
-# Outputs: scripts/02_intermediate/exposure_unit.{rds, csv}
-# 		   scripts/02_intermediate/exposure_dictionary.csv
-# 		   scripts/02_intermediate/qa_stage4.txt
+# Outputs: 02_intermediate/exposure_unit.{rds, csv}
+# 		   02_intermediate/exposure_dictionary.csv
+# 		   00_admin/qa_stage4.txt
 # =============================================================================
 library(dplyr)
 library(tidyr)
