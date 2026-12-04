@@ -28,7 +28,7 @@ paths <- list(
   crosswalk = here("02_intermediate", "geo_unit_crosswalk.csv"),
   part1     = here("01_raw", "part1", "Code", "panel_final.rds"),
   out_dir   = out_dir,
-  qa_log    = file.path("00_admin", "qa_stage4.txt")
+  qa_log    = here("00_admin", "qa_stage4.txt")
 )
 
 # Autor et al. columns to readable names
@@ -107,16 +107,17 @@ add_unit <- function(df, lookup) {
 read_adh <- function(path) {
 	read_dta(path) |>
 	  zap_labels() |>
-	  transmute(fips = str_pad(as.integer(cty_fips), 5, pad = "0"),
-				!!!syms(adh_vars))
+	  mutate(fips = str_pad(as.integer(cty_fips), 5, pad = "0")) |>
+	  select(fips, all_of(adh_vars))
 }
 
 check_adh <- function(adh) {
   	log_qa("1. Autor et al. file: rows, duplicates, missing values",
 			tibble(rows	  = nrow(adh),
 				   dup_fips  = sum(duplicated(adh$fips)),
-				   n_czones  = n_distinct(adh$czone),
-				   !!!map(adh[names(adh_vars)], \(x) sum(is.na(x)))))
+				   n_czones  = n_distinct(adh$czone)))
+	log_qa("1. Missing values by column",
+			adh |> summarize(across(everything(), \(x) sum(is.na(x)))))
 
 
 	log_qa("1. Largest within_commuting-zone SD (0 = constant within CZ)",
