@@ -189,3 +189,143 @@ compare_targets <- function(fits, targets) {
 						abs(std_error_rep - std_error) <= tol &
 						nobs_rep == nobs)
 }
+
+
+
+
+swap_in_mit_votes <- function(iv_data, returns_path) {
+	mit <- readRDS(returns_path) |>
+		mutate(year = as.integer(year)) |>
+		filter(year >= 2000, year <= last_year) |>
+		select(unit = fips, year, mit_d_share = d_share)
+
+	iv_data |>
+		left_join(mit, join_by(unit, year))
+}
+
+
+prepare_part2 <- function(path) {
+	readRDS(path) |>
+		filter(year <= last_year, complete == 1) |>
+		rename(unit = fips_unit, state = state_po, trade_shock = z_exposure, trade_instrument = z_instrument) |>
+	add_post_terms()
+}
+
+
+to_part1_scale <- function(df) {
+	df |>
+		mutate(	trade_post = exposure * post_2012,
+				instrument_post = instrument * post_2012)
+}
+
+
+build_bridge <- function(fits, returns_path, panel_part1_path, panel_main_path, lookup, combo_units) {
+	iv <- fits$iv_data
+	part1_units <- unique(iv$unit[obs(fits$m3)])
+
+	b1_data <- swap_in_mit_votes(filter(iv, unit %in% part1_units), returns_path)
+
+	p2_part1 <- prepare_part2(panel_part1_path) |> to_part1_scale()
+	p2_main <- prepare_part2(panel_main_path) |> to_part1_scale()
+
+
+	part1_as_units <- setdiff(to_unit(part1_units, lookup), combo_units)
+
+	steps <- list(
+		list("B0", "Part 1 panel as stored (Algara and Amlani votes)",
+			"dem_two_party_share", iv),
+		list("B1", "B0 with MIT votes in place of Algara and Almani",
+			"mit_d_share", b1_data),
+		list("B2", "Rebuilt Part 2 panel, Part 1's single-county units",
+			"d_share", filter(p2_part1, unit %in% part1_as_units)),
+		list("B3", "B2 on all 3,079 Part 2 units",
+			"d_share", p2_part1),
+		list("B4", "B3 with Republican share as the outcome",
+			"r_share", p2_part1),
+		list("B5", "B4 with the Part 2 NHGIS year mapping",
+			"r_share", p2_main)
+	)
+
+	rows <- lapply(steps, \(s) {
+		fit <- feols(model3_formula(s[[3]]), data = s[[4]])
+		summarize_iv(fit, s[[1]], s[[2]]) |>
+			mutate(states = n_distinct(s[[4]]$state[obs(fit)]))
+	})
+
+	list(table 			= bind_rows(rows),
+		b1_unmatched 	= sum(is.na(b1_data$mit_d_share)),
+		part1_as_units 	= part1_as_units)
+}
+
+
+
+
+part1_missing_reason <- function(iv_data) {
+	iv_data |>
+		group_by(unit) |>
+		summarize(
+			part1_rows		= n(),
+			part1_no_votes	= any(is.na(dem_two_party_share)),
+			part1_no_expo	= any(is.na(trade_shock) | is.na(trade_instrument)),
+			part1_no_pop	= any(is.na(population)),
+			part1_no_covs	= any(if_any(all_of(part1_controls), is.na)),
+			.groups = "drop")
+}
+
+reconcile_samples <- function(fits, panel_part1_path, lookup, combo_units) {
+	iv <- fits$iv_data
+	part1_used <- unique(iv$unit[obs(fits$m4)])
+	p1_status <- part1_missing_reason(iv) |>
+		mutate(in_part1_model3 = unit %in% part1_used)
+
+	p1_by_unit <- p1_status |>
+		mutate(fips_unit = to_unit(unit, lookup)) |>
+		group_by(fips_unit) |>
+		summarize(	n_part1_counties 	= n(),
+					n_part1_in_model3 	= sum(in_part1_model3),
+					part1_no_votes 		= any(part1_no_votes),
+					part1_no_expo 		= any(part1_no_expo),
+					part1_no_pop 		= any(part1_no_pop),
+					part1_no_covs 		= any(part1_no_covs),
+					.groups = "drop")
+
+	p2 <- readRDS(panel_part1_path) |>
+		group_by(fips_unit, state_po) |>
+		summarize(part2_complete_all6 = all(complete == 1),
+					part2_has_exposure = first(has_exposure) == 1,
+					.groups = "drop")
+
+	full_join(p2, p1_by_unit, join_by(fips_unit)) |>
+		mutate(
+			combined_unit	= fips_unit %in% combo_units,
+			in_part1		= coalesce(n_part1_in_model3 > 0, FALSE),
+			in_part2		= coalesce(part2_complete_all6, FALSE),
+			status			= case_when(
+				in_part1 & in_part2		~ "in both",
+				in_part2 & !in_part1 	~ "Part 2 only",
+				in_part1 & !in_part2 	~ "Part 1 only",
+				.default = "in neither"),
+			reason = case_when(
+				status == "in both" & combined_unit & n_part1_in_model3 < n_part1_counties ~
+					"combined unit; some Part I components dropped",
+				status == "in both" ~ NA_character_,
+        		status == "Part 2 only" & combined_unit ~
+					"Virginia/Maui combination area; Part I lost component(s) (no BEA population on raw FIPS",
+				status == "Part 2 only" & coalesce(part1_no_expo, FALSE) ~
+					"Part 1 had no exposure",
+				status == "Part 2 only" & coalesce(part1_no_pop, FALSE) ~
+					"Part 1 missing BEA population",
+				status == "Part 2 only" & coalesce(part1_no_covs, FALSE) ~
+					"Part 1 missing another covariate",
+				status == "Part 2 only" & is.na(n_part1_counties) ~
+					"not in Part 1 panel",
+				status == "Part 1 only" & !coalesce(part2_has_exposure, TRUE) ~
+					"Part 2 has no exposure for this unit",
+				status == "Part 1 only" ~ "Part 2 incomplete for this unit",
+				status == "in neither" & !coalesce(part2_has_exposure, TRUE) ~
+					"no exposure in either (Hawaii/Broomfield)",
+				.default = "other: inspect")) |>
+		select(fips_unt, state_po, status, reason, combined_unit, n_part1_counties, n_part1_in_model3, part2_complete_all6, part1_no_votes, part1_no_expo, part1_no_pop, part1_no_covs) |>
+		arrange(status, reason, fips_unit)
+}
+
