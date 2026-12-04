@@ -18,6 +18,7 @@ library(purrr)
 library(tibble)
 library(here)
 
+# ---- vars and paths --------------------------------------------------------
 out_dir <- here("02_intermediate")
 
 paths <- list(
