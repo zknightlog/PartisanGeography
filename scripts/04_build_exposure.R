@@ -1,3 +1,14 @@
+# ============================================================================
+# 04_build_exposure.R
+# Stage 4: trade exposure, instrument, manufacturing share and 2000 vote weights
+#		   on the Stage 2 analysis units
+# Inputs : Autor, Dorn, Hanson, and Majlesi (2020) county file, president_2000_2016.dta
+# 		   Stage 2: returns_unit_year.rds, geo_unit_crosswalk.csv
+# 		   Part 1 panel for check: panel_final.rds
+# Outputs: scripts/02_intermediate/exposure_unit.{rds, csv}
+# 		   scripts/02_intermediate/exposure_dictionary.csv
+# 		   scripts/02_intermediate/qa_stage4.txt
+# ============================================================================
 library(dplyr)
 library(tidyr)
 library(readr)
@@ -117,7 +128,7 @@ adh_to_units <- function(adh, lookup) {
 			across(c(exposure, instrument, manuf_share), \(x) weighted_mean(x, votes_2000)),
 			votes_2000 = sum(votes_2000),
 			.by = fips_unit
-		)
+	)
 }
 
 
@@ -158,15 +169,12 @@ standardize_exposure <- function(expo) {
 		)
 }
 
-
-
-
 compare_votes <- function(expo, returns_path) {
-mit_2000 <- readRDS(returns_path) |>
+	mit_2000 <- readRDS(returns_path) |>
 		filter(year == 2000L, in_sample == 1) |>
 		select(fips_unit, mit_totalvotes)
 		
-both <- expo |>
+	both <- expo |>
 		inner_join(mit_2000, join_by(fips_unit)) |>
 		filter(!is.na(votes_2000)) |>
 		mutate(ratio = votes_2000 / mit_totalvotes)
@@ -185,3 +193,26 @@ both <- expo |>
 	)
 }
 
+
+
+compare_to_part1 <- function(expo, part1_path, lookup) {
+	part1 <- readRDS(part1_path) |>
+		suppressWarnings() |>
+		as_tibble() |>
+		filter(year == 2000) |>
+		select(fips, part1_exposure = trade_shock, part1_instrument = trade_instrument,
+				part1_manuf_share = manuf_share) |>
+		add_unit(lookup) |>
+		select(-fips) |>
+
+	matched <- expo |>
+		filter(has_exposure == 1, n_counties == 1) |>
+		inner_join(part1, join_by(fips_unit))
+
+	log_qa(paste0("5b. Single-county units with exposure: ",
+				  sum(expo$has_exposure == 1 & expo$n_counties == 1, na.rm = TRUE),
+				  "; matched in part1: ", nrow(matched)))
+
+	map(z_vars, \(v) {
+		a <- matched[[v]]
+		b <- matched[[paste0("part1_", v)]]})
