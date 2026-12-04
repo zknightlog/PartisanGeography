@@ -1,0 +1,68 @@
+variable,description,source,year_rule
+fips_unit,"Analysis unit (county FIPS, or BEA combination code for VA and Maui)",Stage 2 crosswalk,Fixed
+state_po,State postal code,Stage 3 covariates,Fixed
+year,Presidential election year,Panel frame,2000-2024
+czone,1990 commuting zone (most 2000 votes if several),Autor et al. (2020) czone,Fixed
+exposure,"Change in Chinese import exposure per worker, 2000-2008 ($1,000)",Autor et al. d_imp_usch_pd_0008,Fixed (2000-2008 change)
+instrument,"Same change for other high-income countries, lagged employment",Autor et al. d_imp_otch_lag_pd_0008,Fixed (2000-2008 change)
+manuf_share,"Manufacturing employment share, start of period (CBP)",Autor et al. l_shind_manuf_cbp,Fixed (start of period)
+votes_2000,"Total presidential votes, 2000 (regression weights)",Autor et al. totvote_2000pres,2000
+has_exposure,1 if the unit has an Autor et al. value,Stage 4,Fixed
+missing_reason,Why has_exposure is 0,Stage 4,Fixed
+z_exposure,"exposure standardized over units (mean 0, SD 1, unweighted)",Stage 4,Fixed
+z_instrument,instrument standardized the same way,Stage 4,Fixed
+z_manuf_share,manuf_share standardized the same way,Stage 4,Fixed
+poverty_rate,"Poverty rate, all ages (%)",Census SAIPE,Same year as the election
+median_income,"Median household income ($, nominal)",Census SAIPE,Same year as the election
+log_median_income,log(median_income),Derived,Same year as the election
+population,Population,BEA CAINC1,Same year as the election
+log_pop,log(population),Derived,Same year as the election
+pop_density,Population per square mile of land,"BEA CAINC1, Census Gazetteer 2020",Same year as the election
+log_density,log(pop_density),Derived,Same year as the election
+college_share,Adults 25+ with a bachelor's degree or higher (%),IPUMS NHGIS B85,Mapping (2000 = Census 2000 ... 2024 = ACS 2020-24)
+grad_share,Adults 25+ with a graduate or professional degree (%),IPUMS NHGIS B85,Mapping (2000 = Census 2000 ... 2024 = ACS 2020-24)
+pct_nh_white,Non-Hispanic white share of population (%),IPUMS NHGIS CV4,Mapping (2000 = Census 2000 ... 2024 = ACS 2020-24)
+pct_black,Non-Hispanic Black share of population (%),IPUMS NHGIS CV4,Mapping (2000 = Census 2000 ... 2024 = ACS 2020-24)
+pct_hispanic,Hispanic share of population (%),IPUMS NHGIS CV4,Mapping (2000 = Census 2000 ... 2024 = ACS 2020-24)
+median_age,Median age (years),IPUMS NHGIS AR9,Mapping (2000 = Census 2000 ... 2024 = ACS 2020-24)
+ct_carried,1 if a Connecticut 2024 value is carried forward,Stage 3,2024 only
+z_poverty_rate,poverty_rate standardized over unit-years,Stage 3,Same year as the election
+z_log_median_income,log_median_income standardized over unit-years,Stage 3,Same year as the election
+z_log_pop,log_pop standardized over unit-years,Stage 3,Same year as the election
+z_log_density,log_density standardized over unit-years,Stage 3,Same year as the election
+z_college_share,college_share standardized over unit-years,Stage 3,Mapping (2000 = Census 2000 ... 2024 = ACS 2020-24)
+z_grad_share,grad_share standardized over unit-years,Stage 3,Mapping (2000 = Census 2000 ... 2024 = ACS 2020-24)
+z_pct_nh_white,pct_nh_white standardized over unit-years,Stage 3,Mapping (2000 = Census 2000 ... 2024 = ACS 2020-24)
+z_pct_black,pct_black standardized over unit-years,Stage 3,Mapping (2000 = Census 2000 ... 2024 = ACS 2020-24)
+z_pct_hispanic,pct_hispanic standardized over unit-years,Stage 3,Mapping (2000 = Census 2000 ... 2024 = ACS 2020-24)
+z_median_age,median_age standardized over unit-years,Stage 3,Mapping (2000 = Census 2000 ... 2024 = ACS 2020-24)
+dem,Democratic presidential votes,MIT Election Lab,Same year as the election
+rep,Republican presidential votes,MIT Election Lab,Same year as the election
+two_party,dem + rep,Derived,Same year as the election
+mit_totalvotes,Total presidential votes (all candidates),MIT Election Lab,Same year as the election
+r_share,"Republican two-party share, 100 * rep / (rep + dem)",Stage 2,Same year as the election
+d_share,Democratic two-party share (Part I outcome),Stage 2,Same year as the election
+r_margin,100 * (rep - dem) / (dem + rep + other candidate votes),Stage 2,Same year as the election
+d_r_share,Change in r_share since the previous election,Stage 2,Change from previous election
+nat_r_share,National Republican two-party share (sample units),Stage 2,Same year as the election
+resid_swing,d_r_share minus the national change,Stage 2,Change from previous election
+college_share_2000,college_share in 2000,Derived from Stage 3,Fixed (2000)
+grad_share_2000,grad_share in 2000,Derived from Stage 3,Fixed (2000)
+pct_hispanic_2000,pct_hispanic in 2000,Derived from Stage 3,Fixed (2000)
+pct_nh_white_2000,pct_nh_white in 2000,Derived from Stage 3,Fixed (2000)
+majority_white_2000,1 if pct_nh_white_2000 > 50 (heterogeneity split),Derived from Stage 3,Fixed (2000)
+expo_x2004,z_exposure x (year == 2004); 2000 as base,Derived,2004
+expo_x2008,z_exposure x (year == 2008); 2000 as base,Derived,2008
+expo_x2012,z_exposure x (year == 2012); 2000 as base,Derived,2012
+expo_x2016,z_exposure x (year == 2016); 2000 as base,Derived,2016
+expo_x2020,z_exposure x (year == 2020); 2000 as base,Derived,2020
+expo_x2024,z_exposure x (year == 2024); 2000 as base,Derived,2024
+inst_x2004,z_instrument x (year == 2004); 2000 as base,Derived,2004
+inst_x2008,z_instrument x (year == 2008); 2000 as base,Derived,2008
+inst_x2012,z_instrument x (year == 2012); 2000 as base,Derived,2012
+inst_x2016,z_instrument x (year == 2016); 2000 as base,Derived,2016
+inst_x2020,z_instrument x (year == 2020); 2000 as base,Derived,2020
+inst_x2024,z_instrument x (year == 2024); 2000 as base,Derived,2024
+has_votes,1 if r_share is present,Derived,Same year as the election
+has_covariates,1 if every core covariate is present,Derived,Same year as the election
+complete,"1 if has_votes, has_covariates and has_exposure are all 1",Derived,Same year as the election

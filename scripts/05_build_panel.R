@@ -7,17 +7,17 @@ library(here)
 out_dir <- here("02_intermediate")
 
 paths <- list(
-	returns  = here("02_intermediate", "returns_unit_year.rds"),
-	covs_main  = here("02_intermediate", "covariates_main.rds"),
-	covs_partI = here("02_intermediate", "covariates_partI.rds"),
-	exposure   = here("02_intermediate", "exposure_unit.rds"),
-	out_dir   = out_dir,
-	qa_log    = here("00_admin", "qa_stage4.txt")
+	returns  	= here("02_intermediate", "returns_unit_year.rds"),
+	covs_main  	= here("02_intermediate", "covariates_main.rds"),
+	covs_part1 	= here("02_intermediate", "covariates_partI.rds"),
+	exposure   	= here("02_intermediate", "exposure_unit.rds"),
+	out_dir   	= out_dir,
+	qa_log    	= here("00_admin", "qa_stage5.txt")
 )
 
 
 years_main <- c(2000L, 2004L, 2008L, 2012L, 2016L, 2020L, 2024L)
-years_partI <- c(2000L, 2004L, 2008L, 2012L, 2016L, 2020L)
+years_part1 <- c(2000L, 2004L, 2008L, 2012L, 2016L, 2020L)
 base_year <- 2000L
 
 returns_cols <- c("fips_unit", "year", "dem", "rep", "two_party", "mit_totalvotes",
@@ -120,7 +120,7 @@ check_inputs <- function(returns, covs, expo) {
 
 
 
-Build_frame <- function(expo, years) {
+build_frame <- function(expo, years) {
 	expand_grid(fips_unit = expo$fips_unit, year = years)
 }
 
@@ -209,7 +209,7 @@ check_interactions <- function(panel, years) {
 }
 
 
-check_time_invarant <- function(panel) {
+check_time_invariant <- function(panel) {
 	panel |>
 		filter(has_exposure == 1) |>
 		summarize(across(c(z_exposure, z_instrument, z_manuf_share, votes_2000, majority_white_2000),
@@ -308,7 +308,7 @@ make_dictionary <- function(years) {
 		"complete",       "1 if has_votes, has_covariates and has_exposure are all 1",	"Derived",	same_year
   	)
 
-	bind_rows(base_vars, interaction_vars, flag_vars)
+	bind_rows(base_vars, interaction_years, flag_vars)
 }
 
 
@@ -322,8 +322,8 @@ save_outputs <- function(panel_main, panel_part1, dictionary, out_dir) {
 	dir.create(out_dir, FALSE, TRUE)
 	write_rds(panel_main, file.path(out_dir, "panel_main.rds"))
 	write_csv(panel_main, file.path(out_dir, "panel_main.csv"))
-	write_rds(panel_part1, file.path(out_dir, "panel_par1.rds"))
-	write_csv(panel_part1, file.path(out_dir, "panel_par1.csv"))
+	write_rds(panel_part1, file.path(out_dir, "panel_part1.rds"))
+	write_csv(panel_part1, file.path(out_dir, "panel_part1.csv"))
 	write_csv(dictionary, file.path(out_dir, "panel_dictionary.csv"))
 	message("Saved panel_main (", nrow(panel_main), " rows) and panel_part1 (",
 			nrow(panel_part1), " rows) to ", out_dir)
@@ -337,7 +337,7 @@ start_qa_log(paths$qa_log)
 returns 	<- load_returns(paths$returns)
 covs_main 	<- load_covariates(paths$covs_main)
 covs_part1 	<- load_covariates(paths$covs_part1)
-expo 		<- 	load_exposure(paths$exposure)
+expo 		<- load_exposure(paths$exposure)
 check_inputs(returns, covs_main, expo)
 
 
