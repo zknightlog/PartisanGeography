@@ -1,4 +1,4 @@
-# ============================================================================
+# =============================================================================
 # 04_build_exposure.R
 # Stage 4: trade exposure, instrument, manufacturing share and 2000 vote weights
 #		   on the Stage 2 analysis units
@@ -8,7 +8,7 @@
 # Outputs: scripts/02_intermediate/exposure_unit.{rds, csv}
 # 		   scripts/02_intermediate/exposure_dictionary.csv
 # 		   scripts/02_intermediate/qa_stage4.txt
-# ============================================================================
+# =============================================================================
 library(dplyr)
 library(tidyr)
 library(readr)
@@ -18,7 +18,7 @@ library(purrr)
 library(tibble)
 library(here)
 
-# ---- vars and paths --------------------------------------------------------
+# ---- vars and paths ----------------------------------------------------------
 out_dir <- here("02_intermediate")
 
 paths <- list(
@@ -39,6 +39,12 @@ adh_vars <- c(
   votes_2000  = "totvote_2000pres"
 )
 
+extra_unit_codes <- tribble(
+	~fips, ~unit, ~reason,
+	"12025", "12086", "Dade County FL, old code (Miami-Dade)",
+	"46113", "46102", "Shannon County SD, old code (Oglala Lakota)"
+)
+	
 
 missing_reasons <- tribble(
 	~state_po, ~fips_unit, ~reason,
