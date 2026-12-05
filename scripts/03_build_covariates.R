@@ -44,7 +44,7 @@ paths <- list(
   crosswalk  = here("02_intermediate", "geo_unit_crosswalk.csv"),
   part1      = here("01_raw", "part1", "Code", "panel_final.rds"),
   out_dir    = here("02_intermediate"),
-  qa_log     = here("02_intermediate", "qa_stage3.txt")
+  qa_log     = here("00_admin", "qa_stage3.txt")
 )
 
 elections <- seq(2000L, 2024L, by = 4L)

@@ -329,3 +329,60 @@ reconcile_samples <- function(fits, panel_part1_path, lookup, combo_units) {
 		arrange(status, reason, fips_unit)
 }
 
+
+save_ouputs <- function(target_tbl, bridge_tbl, recon_tbl, out_dir) {
+	dir.create(out_dir, FALSE, TRUE)
+	write_csv(target_tbl, file.path(out_dir, "replication_targets.csv"))
+	write_csv(bridge_tbl, file.path(out_dir, "replication_bridge.csv"))
+	write_csv(recon_tbl,  file.path(out_dir, "sample_reconciliation.csv"))
+	message("Saved Stage 6 tables to ", out_dir)
+}
+
+
+dir.create(paths$out_dir, FALSE, TRUE)
+start_qa_log(paths$qa_log)
+setFixest_notes(FALSE)
+
+crosswalk   <- read_crosswalk(paths$crosswalk)
+unit_lookup <- make_unit_lookup(crosswalk)
+combo_units <- unique(crosswalk$unit)
+
+part1 <- load_part1(paths$part1)
+fits  <- reproduce_part1(part1)
+targets <- build_targets(paths$part1_se)
+target_tbl <- compare_targets(fits, targets)
+log_qa("1a. Part I targets vs fixest refit (match = within half a unit of the last printed digit)",
+		target_tbl |> select(model, se_type, term, estimate, estimate_rep, std_error, std_error_rep, nobs, nobs_rep, match))
+log_qa(paste0("1a. All targets matched: ", all(target_tbl$match)))
+
+flip <- feols(model3_formula("1(100 - dem_two_party_share)"), data = fits$iv_data)
+log_qa("1b. Model 3 with Republican share (100 - Democratic share) as outcome",
+		tibble(	outcome  	= c("Democratic share (Part 1)", "Republican share (Part II)"),
+	   			estimate 	= c(coef(fits$m3)[["fit_trade_post"]], coef(flip)[["fit_trade_post"]]),
+            	se_county 	= c(se(summary(fits$m3, cluster = ~unit))[["fit_trade_post"]],
+                            	se(summary(flip, cluster = ~unit))[["fit_trade_post"]])))
+
+bridge <- build_bridge(fits, paths$returns, paths$panel_partI, paths$panel_main, unit_lookup, combo_units)
+
+log_qa(paste0("2. B1: Part 1 sample rows with no MIT match (dropped): ", bridge$b1_unmatched))
+log_qa("2. Bridge, 2000-2020, trade x post-2012 (IV), exposure in $1,000 per worker",
+		bridge$table |> mutate(across(c(estimate, se_county, se_state, p_state), \(x) round(x, 4)), 
+										first_stage_F = round(first_stage_F, 1)))
+
+
+log_qa("2. Note", c(
+	"Sequential changes; B0 must equal the Part 1 target. B1 isolates the vote source; ",
+	"B2 the rebuilt covariates and exposure on Part I's own single-county units;",
+	"B3 the added units; B4 only flips the sign; B5 is the NHGIS year mapping. Exposure stays",
+	"in Part 1's $1,000 units so the steps are comparable; Part 2 tables report per SD"))
+
+
+recon <- reconcile_samples(fits, paths$panel_partI, unit_lookup, combo_units)
+log_qa("3. Sample reconciliation: units by status", count(recon, status))
+log_qa("3. Units not in both samples",
+	recon |> filter(status != "in both" | !is.na(reason)) |> count(status, reason))
+log_qa("3. Part 1 only and unexplained units (listed in full)",
+    recon |> filter(status == "Part I only" | reason == "other: inspect") |>
+    	select(fips_unit, state_po, status, reason, n_partI_counties, n_partI_in_model3))
+
+save_outputs(target_tbl, bridge$table, recon, paths$out_dir)

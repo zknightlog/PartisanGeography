@@ -254,7 +254,7 @@ compare_part1_sample <- function(panel_part1) {
 				summarize(n = sum(all6)) |>
 				pull(n),
 			part1_model3_N = 18324L,
-			part1_units = 3045L)
+			part1_units = 3054L)
 }
 
 # ---- Data dictionary -------------------------------------------------------------------

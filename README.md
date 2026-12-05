@@ -1,4 +1,4 @@
-# Research Project II: Data490 working folder
+# Research Project II: PartisanGeography working folder
 
 *Did the Post-2012 Shift Hold? Trade Exposure and County-Level Presidential Voting, 2000–2024*
 
