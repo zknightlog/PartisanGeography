@@ -12,8 +12,8 @@ paths <- list(
 	part1_se 	= here("01_raw", "part1", "Code", "model3_all_se_specs.txt"),
 	returns 	= here("02_intermediate", "returns_county_year.rds"),
 	crosswalk 	= here("02_intermediate", "geo_unit_crosswalk.csv"),
-	panel_part1 = file.path(panel_dir, "panel_.rds"),
-	panel_main 	= file.path(panel_dir, "panel_.rds"),
+	panel_part1 = file.path(panel_dir, "panel_part1.rds"),
+	panel_main 	= file.path(panel_dir, "panel_main.rds"),
 	out_dir 	= out_dir,
 	qa_log 		= here("00_admin", "qa_stage6.txt")
 )
@@ -56,7 +56,7 @@ start_qa_log <- function(title, x = NULL, path = paths$qa_log) {
 
 
 model3_formula <- function(outcome, controls = part1_controls) {
-	as.formula(paste(outxome, "~", paste(controls, collapse = " + "), "| unit + year | trade_post ~ instrument_post"))
+	as.formula(paste(outcome, "~", paste(controls, collapse = " + "), "| unit + year | trade_post ~ instrument_post"))
 }
 
 add_post_terms <- function(df) {
@@ -73,13 +73,13 @@ summarize_iv <- function(fit, step, description) {
 	s_state <- summary(fit, cluster = ~state)
 	tibble(	step 			= step,
 			description 	= description,
-			estimate		= uname(coef(fit)[term]),
-			se_county		= uname(se(s_county)[term]),
-			se_state		= uname(se(s_state)[term]),
-			p_state			= uname(pvalue(s_state)[term]),
+			estimate		= unname(coef(fit)[term]),
+			se_county		= unname(se(s_county)[term]),
+			se_state		= unname(se(s_state)[term]),
+			p_state			= unname(pvalue(s_state)[term]),
 			nobs			= nobs(fit),
 			units			= n_distinct(fit$fixef_id$unit),
-			first_stage_F	= uname(fitstat(fit, "ivf1")[[1]]$stat)
+			first_stage_F	= unname(fitstat(fit, "ivf1")[[1]]$stat)
 	)
 }
 
@@ -117,7 +117,7 @@ reproduce_part1 <- function(p1) {
 
 	m3 <- feols(model3_formula("dem_two_party_share"), data = iv_data)
 	fe_log <- feols(dem_two_party_share ~ 
-					povert_rate + 
+					poverty_rate + 
 					median_income + 
 					log_pop_density +
 					college_share +
@@ -178,8 +178,8 @@ compare_targets <- function(fits, targets) {
 						term_map[[t$term]]
 					} else t$term
 		tibble(t,
-				estimate_rep 	= uname(coef(s)[term_here]),
-				std_error_rep 	= uname(se(s)[term_here]),
+				estimate_rep 	= unname(coef(s)[term_here]),
+				std_error_rep 	= unname(se(s)[term_here]),
 				nobs_rep 		= nobs(fit))
 	})
 
@@ -274,7 +274,7 @@ part1_missing_reason <- function(iv_data) {
 
 reconcile_samples <- function(fits, panel_part1_path, lookup, combo_units) {
 	iv <- fits$iv_data
-	part1_used <- unique(iv$unit[obs(fits$m4)])
+	part1_used <- unique(iv$unit[obs(fits$m3)])
 	p1_status <- part1_missing_reason(iv) |>
 		mutate(in_part1_model3 = unit %in% part1_used)
 
@@ -325,12 +325,12 @@ reconcile_samples <- function(fits, panel_part1_path, lookup, combo_units) {
 				status == "in neither" & !coalesce(part2_has_exposure, TRUE) ~
 					"no exposure in either (Hawaii/Broomfield)",
 				.default = "other: inspect")) |>
-		select(fips_unt, state_po, status, reason, combined_unit, n_part1_counties, n_part1_in_model3, part2_complete_all6, part1_no_votes, part1_no_expo, part1_no_pop, part1_no_covs) |>
+		select(fips_unit, state_po, status, reason, combined_unit, n_part1_counties, n_part1_in_model3, part2_complete_all6, part1_no_votes, part1_no_expo, part1_no_pop, part1_no_covs) |>
 		arrange(status, reason, fips_unit)
 }
 
 
-save_ouputs <- function(target_tbl, bridge_tbl, recon_tbl, out_dir) {
+save_outputs <- function(target_tbl, bridge_tbl, recon_tbl, out_dir) {
 	dir.create(out_dir, FALSE, TRUE)
 	write_csv(target_tbl, file.path(out_dir, "replication_targets.csv"))
 	write_csv(bridge_tbl, file.path(out_dir, "replication_bridge.csv"))
@@ -355,14 +355,14 @@ log_qa("1a. Part I targets vs fixest refit (match = within half a unit of the la
 		target_tbl |> select(model, se_type, term, estimate, estimate_rep, std_error, std_error_rep, nobs, nobs_rep, match))
 log_qa(paste0("1a. All targets matched: ", all(target_tbl$match)))
 
-flip <- feols(model3_formula("1(100 - dem_two_party_share)"), data = fits$iv_data)
+flip <- feols(model3_formula("I(100 - dem_two_party_share)"), data = fits$iv_data)
 log_qa("1b. Model 3 with Republican share (100 - Democratic share) as outcome",
 		tibble(	outcome  	= c("Democratic share (Part 1)", "Republican share (Part II)"),
 	   			estimate 	= c(coef(fits$m3)[["fit_trade_post"]], coef(flip)[["fit_trade_post"]]),
             	se_county 	= c(se(summary(fits$m3, cluster = ~unit))[["fit_trade_post"]],
                             	se(summary(flip, cluster = ~unit))[["fit_trade_post"]])))
 
-bridge <- build_bridge(fits, paths$returns, paths$panel_partI, paths$panel_main, unit_lookup, combo_units)
+bridge <- build_bridge(fits, paths$returns, paths$panel_part1, paths$panel_main, unit_lookup, combo_units)
 
 log_qa(paste0("2. B1: Part 1 sample rows with no MIT match (dropped): ", bridge$b1_unmatched))
 log_qa("2. Bridge, 2000-2020, trade x post-2012 (IV), exposure in $1,000 per worker",
@@ -377,12 +377,12 @@ log_qa("2. Note", c(
 	"in Part 1's $1,000 units so the steps are comparable; Part 2 tables report per SD"))
 
 
-recon <- reconcile_samples(fits, paths$panel_partI, unit_lookup, combo_units)
+recon <- reconcile_samples(fits, paths$panel_part1, unit_lookup, combo_units)
 log_qa("3. Sample reconciliation: units by status", count(recon, status))
 log_qa("3. Units not in both samples",
 	recon |> filter(status != "in both" | !is.na(reason)) |> count(status, reason))
 log_qa("3. Part 1 only and unexplained units (listed in full)",
     recon |> filter(status == "Part I only" | reason == "other: inspect") |>
-    	select(fips_unit, state_po, status, reason, n_partI_counties, n_partI_in_model3))
+    	select(fips_unit, state_po, status, reason, n_part1_counties, n_part1_in_model3))
 
 save_outputs(target_tbl, bridge$table, recon, paths$out_dir)
