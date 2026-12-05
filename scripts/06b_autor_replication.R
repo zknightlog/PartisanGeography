@@ -1,4 +1,4 @@
-out_dir <- here("02_intermediate")
+out_dir <- here("03_analysis")
 
 paths <- list(
 	autor   = here("01_raw", "adh_2020_replication", "president_2000_2016.dta"),

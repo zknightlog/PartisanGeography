@@ -1,9 +1,7 @@
 # =============================================================================
 # 02_clean_returns.R
 # Stage 2: clean MIT county presidential returns (2000-2024) and build the
-# vote-share outcomes. tidyverse version (replaced the data.table version
-# 2026-12-02; see decisions 17-18).
-# Run in RStudio with Data490.Rproj open, or from the Data490 folder:
+# vote-share outcomes.
 #   Rscript scripts/02_clean_returns.R
 # Outputs: 02_intermediate/returns_county_year.{rds,csv}, returns_unit_year.{rds,csv},
 #          geo_unit_crosswalk.csv; QA log 00_admin/qa_stage2.txt

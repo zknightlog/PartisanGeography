@@ -10,7 +10,7 @@ panel_dir <- here("03_analysis")
 paths <- list(
 	part1 		= here("01_raw", "part1", "Code", "panel_final.rds"),
 	part1_se 	= here("01_raw", "part1", "Code", "model3_all_se_specs.txt"),
-	returns 	= here("02_intermediate", "returns_county_year.rds"),
+	returns 	= here("03_analysis", "returns_county_year_fixed.rds"),
 	crosswalk 	= here("02_intermediate", "geo_unit_crosswalk.csv"),
 	panel_part1 = file.path(panel_dir, "panel_part1.rds"),
 	panel_main 	= file.path(panel_dir, "panel_main.rds"),

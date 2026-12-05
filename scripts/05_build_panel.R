@@ -2,7 +2,7 @@
 # 05_build_panel.R
 # Stage 5: 	assemble the unit-by-election panel (7 elections, 2000-2024), add
 # 			exposure-by-year interactions (2000 = base), and write a data dictionary.
-# Inputs: 	Stage 2: returns_unit_year.rds
+# Inputs: 	Stage 2: returns_unit_year_fixed.rds
 # 			Stage 3: covariates_main.rds, covariates_partI.rds
 # 			Stage 4: exposure_unit.rds
 # Outputs: 	03_analysis/panel_main.{rds,csv}
@@ -23,7 +23,7 @@ library(here)
 out_dir <- here("03_analysis")
 
 paths <- list(
-	returns  	= here("02_intermediate", "returns_unit_year.rds"),
+	returns  	= here("03_analysis", "returns_unit_year_fixed.rds"),
 	covs_main  	= here("02_intermediate", "covariates_main.rds"),
 	covs_part1 	= here("02_intermediate", "covariates_partI.rds"),
 	exposure   	= here("02_intermediate", "exposure_unit.rds"),

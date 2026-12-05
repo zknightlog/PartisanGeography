@@ -1,13 +1,13 @@
 library(fixest)
 library(fwildclusterboot)
 
-out_dir <- here("scripts", "script_tests", "script_test_output")
+out_dir <- here("03_analysis")
 
 paths <- list(
 	part1   = here("01_raw", "part1", "Code", "panel_final.rds"),
 	panel   = file.path(out_dir, "panel_main.rds"),
 	out_dir = out_dir,
-	qa_log  = file.path(out_dir, "qa_stage6c.txt")
+	qa_log  = here("00_admin", "qa_stage6c.txt")
 )
 
 last_year  <- 2020L
