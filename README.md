@@ -5,7 +5,7 @@
 Set up November 20th, 2026. 
 
 ```
-00_admin/         download manifest, decisions log, QA log
+00_admin/         QA logs and prespec
 01_raw/<source>/  raw data, each with a README for download details
 02_intermediate/  script-cleaned single-source files and covariates
 03_analysis/      the county-by-election panel and model outputs
