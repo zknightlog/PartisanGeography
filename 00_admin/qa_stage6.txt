@@ -1,0 +1,135 @@
+Stage 6 QA log
+Run: 2026-12-04 21:25
+
+## 1a. Part I targets vs fixest refit (match = within half a unit of the last printed digit)
+# A tibble: 30 × 10
+   model          se_type term                  estimate estimate_rep std_error
+   <chr>          <chr>   <chr>                    <dbl>        <dbl>     <dbl>
+ 1 Model 3 (IV)   county  fit_trade_shock_post -0.890       -0.890     0.211   
+ 2 Model 3 (IV)   county  poverty_rate          0.294        0.294     0.0317  
+ 3 Model 3 (IV)   county  median_income         0.000194     0.000194  0.000019
+ 4 Model 3 (IV)   county  pop_density           0.00642      0.00642   0.00187 
+ 5 Model 3 (IV)   county  college_share         0.390        0.390     0.0335  
+ 6 Model 3 (IV)   county  pct_nh_white         -0.566       -0.566     0.0765  
+ 7 Model 3 (IV)   county  pct_black             0.121        0.121     0.0914  
+ 8 Model 3 (IV)   county  pct_hispanic          0.0448       0.0448    0.0802  
+ 9 Model 3 (IV)   county  median_age            0.394        0.394     0.0413  
+10 Model 3 (IV)   state   fit_trade_shock_post -0.890       -0.890     0.818   
+11 Model 3 (IV)   state   poverty_rate          0.294        0.294     0.0621  
+12 Model 3 (IV)   state   median_income         0.000194     0.000194  0.000046
+13 Model 3 (IV)   state   pop_density           0.00642      0.00642   0.00318 
+14 Model 3 (IV)   state   college_share         0.390        0.390     0.0842  
+15 Model 3 (IV)   state   pct_nh_white         -0.566       -0.566     0.173   
+16 Model 3 (IV)   state   pct_black             0.121        0.121     0.265   
+17 Model 3 (IV)   state   pct_hispanic          0.0448       0.0448    0.193   
+18 Model 3 (IV)   state   median_age            0.394        0.394     0.0896  
+19 Model 3 (IV)   iid     fit_trade_shock_post -0.890       -0.890     0.119   
+20 Model 3 (IV)   iid     poverty_rate          0.294        0.294     0.0256  
+21 Model 3 (IV)   iid     median_income         0.000194     0.000194  0.000013
+22 Model 3 (IV)   iid     pop_density           0.00642      0.00642   0.000461
+23 Model 3 (IV)   iid     college_share         0.390        0.390     0.0215  
+24 Model 3 (IV)   iid     pct_nh_white         -0.566       -0.566     0.0412  
+25 Model 3 (IV)   iid     pct_black             0.121        0.121     0.0497  
+26 Model 3 (IV)   iid     pct_hispanic          0.0448       0.0448    0.0464  
+27 Model 3 (IV)   iid     median_age            0.394        0.394     0.0266  
+28 FE log density iid     log_pop_density       4.80         4.80      0.454   
+29 FE log density iid     poverty_rate          0.329        0.329     0.021   
+30 FE log density iid     college_share         0.571        0.571     0.02    
+   std_error_rep  nobs nobs_rep match
+           <dbl> <dbl>    <int> <lgl>
+ 1     0.211     18324    18324 TRUE 
+ 2     0.0317    18324    18324 TRUE 
+ 3     0.0000186 18324    18324 TRUE 
+ 4     0.00187   18324    18324 TRUE 
+ 5     0.0335    18324    18324 TRUE 
+ 6     0.0765    18324    18324 TRUE 
+ 7     0.0914    18324    18324 TRUE 
+ 8     0.0802    18324    18324 TRUE 
+ 9     0.0413    18324    18324 TRUE 
+10     0.818     18324    18324 TRUE 
+11     0.0621    18324    18324 TRUE 
+12     0.0000459 18324    18324 TRUE 
+13     0.00318   18324    18324 TRUE 
+14     0.0842    18324    18324 TRUE 
+15     0.173     18324    18324 TRUE 
+16     0.265     18324    18324 TRUE 
+17     0.193     18324    18324 TRUE 
+18     0.0896    18324    18324 TRUE 
+19     0.119     18324    18324 TRUE 
+20     0.0256    18324    18324 TRUE 
+21     0.0000134 18324    18324 TRUE 
+22     0.000461  18324    18324 TRUE 
+23     0.0215    18324    18324 TRUE 
+24     0.0412    18324    18324 TRUE 
+25     0.0497    18324    18324 TRUE 
+26     0.0464    18324    18324 TRUE 
+27     0.0266    18324    18324 TRUE 
+28     0.454     24468    24468 TRUE 
+29     0.0215    24468    24468 TRUE 
+30     0.0204    24468    24468 TRUE 
+
+## 1a. All targets matched: TRUE
+
+## 1b. Model 3 with Republican share (100 - Democratic share) as outcome
+# A tibble: 2 × 3
+  outcome                    estimate se_county
+  <chr>                         <dbl>     <dbl>
+1 Democratic share (Part 1)    -0.890     0.211
+2 Republican share (Part II)    0.890     0.211
+
+## 2. B1: Part 1 sample rows with no MIT match (dropped): 0
+
+## 2. Bridge, 2000-2020, trade x post-2012 (IV), exposure in $1,000 per worker
+# A tibble: 6 × 10
+  step  description                                        estimate se_county
+  <chr> <chr>                                                 <dbl>     <dbl>
+1 B0    Part 1 panel as stored (Algara and Amlani votes)     -0.89      0.211
+2 B1    B0 with MIT votes in place of Algara and Amlani      -0.888     0.211
+3 B2    Rebuilt Part 2 panel, Part 1's single-county units   -0.887     0.211
+4 B3    B2 on all 3,079 Part 2 units                         -0.873     0.208
+5 B4    B3 with Republican share as the outcome               0.873     0.208
+6 B5    B4 with the Part 2 NHGIS year mapping                 0.894     0.208
+  se_state p_state  nobs units first_stage_F states
+     <dbl>   <dbl> <int> <int>         <dbl>  <int>
+1    0.818   0.282 18324  3054        17824.     49
+2    0.819   0.284 18324  3054        17824.     49
+3    0.819   0.284 18324  3054        17824.     49
+4    0.804   0.284 18474  3079        18043.     49
+5    0.804   0.284 18474  3079        18043.     49
+6    0.806   0.273 18474  3079        18055.     49
+
+## 2. Note
+Sequential changes; B0 must equal the Part 1 target. B1 isolates the vote source; 
+B2 the rebuilt covariates and exposure on Part I's own single-county units;
+B3 the added units; B4 only flips the sign; B5 is the NHGIS year mapping. Exposure stays
+in Part 1's $1,000 units so the steps are comparable; Part 2 tables report per SD
+
+## 3. Sample reconciliation: units by status
+# A tibble: 3 × 2
+  status          n
+  <chr>       <int>
+1 Part 2 only    25
+2 in both      3054
+3 in neither      5
+
+## 3. Units not in both samples
+# A tibble: 3 × 3
+  status     
+  <chr>      
+1 Part 2 only
+2 Part 2 only
+3 in neither 
+  reason                                                                        
+  <chr>                                                                         
+1 Part 1 had no exposure                                                        
+2 Virginia/Maui combination area; Part I lost component(s) (no BEA population o…
+3 no exposure in either (Hawaii/Broomfield)                                     
+      n
+  <int>
+1     2
+2    23
+3     5
+
+## 3. Part 1 only and unexplained units (listed in full)
+# A tibble: 0 × 6
+# ℹ 6 variables: fips_unit <chr>, state_po <chr>, status <chr>, reason <chr>, n_part1_counties <int>, n_part1_in_model3 <int>

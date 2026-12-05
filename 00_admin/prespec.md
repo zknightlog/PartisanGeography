@@ -1,0 +1,101 @@
+# Pre-Spec
+
+*Did the Post-2012 Shift Hold? Trade Exposure and County-Level Presidential Voting, 2000–2024*
+
+*Status: DRAFT, December 4, 2026. This pre-spec acts as a mid analysis draft which outlines the fixes for the 20xx through 2020 tests before any 2024 estimate is run and the process/stage decisions.
+
+Sources for every number below: `00_admin/qa_log.md` (entries up to December 4, 2026), with outputs in `03_analysis`
+
+## 1. What is already established
+
+- **Part I replicated** (−0.890 in Democratic share, so +0.890 in Republican share). The bridge to Part 2 units, outcome and year mapping, with the vote fixes, gives +0.894 in $1,000 units (+0.722 per SD). State-clustered p = 0.27.
+- **Autor et al. (2020) Table 5 replicated** (including the bivariate 2SLS 2000–2008 estimate of 1.541 and the full-control 2000–2016 estimate of 1.708).
+- **Vote data corrected**: New York 2004 and 2012 fusion lines, 25 county-years settled by certified FEC state totals, and one missing county (Clifton Forge VA, 2000).
+- **Inference:** with 49 state clusters, the wild cluster bootstrap p-value runs far above the analytic one (Part I reduced form: 0.285 analytic, 0.411 bootstrap; the primary model's 2016->2020 change: 0.032 analytic, 0.093 bootstrap).
+- **Primary model, 2000–2020** (from the design comparison, `qa_stage7a.txt`; points of R share per SD of exposure, state-clustered SEs):
+
+  | Term | 1992 | 1996 | 2000 | 2004 | 2008 | 2012 | 2016 | 2020 |
+  |---|---|---|---|---|---|---|---|---|
+  | β(t) | −0.548 | −0.110 | 0 (base) | −0.433 | 0.127 | 0.060 | 0.285 | **0.716** |
+  | SE | 0.324 | 0.177 | | 0.223 | 0.444 | 0.411 | 0.438 | 0.543 |
+
+  Joint test of the two leads: p = 0.23. These 2000–2020 coefficients have been seen, are not part of this test, amd will not change when 2024 is added. In this design each β(t) equals a cross-sectional regression of y(t) − y(2000).
+
+## 2. Primary model
+
+**Outcome:** Republican two-party share, `r_share = 100 × R / (R + D)`. Part I used Democratic share so the only difference is the change in sign.
+**Sample:** 3,079 analysis units (3,084 minus Hawaii's 4 counties and Broomfield CO, which have no exposure), elections 1992–2024, base year 2000. Votes: Algara and Amlani for 1992 and 1996; MIT with some fixes for 2000–2024.
+**Specification:** an IV event study. Exposure × year (`expo_x1992` … `expo_x2024`, exposure per unweighted SD, decision 25) is instrumented by instrument × year (`inst_x…`). Unit fixed effects plus Census division by year fixed effects. 2000 baseline controls by year: poverty rate, log median income, log density, college share, graduate share, non-Hispanic white, Black, Hispanic, median age.
+**Weights:** 2000 presidential votes (`votes_2000`, from Autor et al.).
+**Inference:** 49 state clusters. Each estimand is computed as one regression with one row per unit. In this design, β(t) − β(s) equals the IV regression of the swing y(t) − y(s) on exposure (instrumented), the baseline controls and division dummies, with the same weights (`qa_stage7b.txt`: equal to the panel estimate on every testt). The p-values and 95% intervals come from a WCR bootstrap of the reduced form (swing on instrument, controls and division dummies, weighted `lm()`). Webb weights, B = 9,999, seed 20261204 set with both `set.seed()` and `dqrng::dqset.seed()`, `fwildclusterboot` 0.14.3. The interval for the IV estimate is the reduced-form interval divided by the first stage coefficient (0.734 on 2000–2020 data). The IV estimate == reduced form / first stage, and the first stage is the same for every swing because it does not involve votes. This treats the first stage as known (state-clustered F ≈ 150). Due to this approximation, near -0.358, this could move the interval bound by about 0.03. Analytic state-clustered SEs and intervals are given alongside.
+**Robustness rows outside this form** (Part I's time-varying controls, pooled post-period models) use the 06c route for the bootstrap: fixed effects removed by weighted demeaning (`fixest::demean`), then `lm()`. Two-way state and commuting-zone clustering is analytic only.
+**First-stage strength:** the cross-sectional first stage (exposure on instrument, controls and division dummies, weighted), with the state-clustered Wald F next to the iid F.
+
+## 3. Estimands
+
+1. **Primary: Δ = β(2024) − β(2020)**, the change in the trade gradient from 2020 to 2024. In this design, Δ equals the slope from regressing each unit's 2020 to 2024 swing (or residual swing; the national change is mostly absorbed) on exposure with the same controls and weights. Checked on 2016 through 2020: 0.4304909 both ways. Here are the possible outcomes: held = 0, growing = positive, fading = negative.
+2. **Secondary: β(2024)**, the level of the 2024 gradient relative to 2000.
+3. **Reference level L = β(2020) = 0.716** (primary model, already estimated). "Half the 2020 gradient" means 0.358. This is the updated scope of the original propspectus' undefined "2016 to 2020 level".
+4. **"No education or Hispanic slopes" model:** the primary model without the `base_college_share`, `base_grad_share` and `base_pct_hispanic` × year terms. The reason for the slopeless model is to show the trade estimate without them. It is used only for the interpretation row in Section 4.
+
+## 4. Decisions while analyzing data
+
+All intervals are 95% WCR bootstrap intervals for Δ from the primary model, in points of Republican vote share per SD of exposure (Section 2). The threshold is L/2 = 0.358.
+
+1. **Weakened.** The interval for Δ lies entirely below 0 and Δ ≤ −0.358: the gradient fell, and by at least half of its 2020 size.
+2. **Held.** The lower bound of the interval for Δ is above −0.358: the data rules out a loss of half of the 2020 gradient. Could also be "held and grew" if the lower bound is also above 0.
+3. **Inconclusive.** Neither. Typically Δ is not clearly negative, but the interval is too wide to rule out a loss of half the gradient.
+
+**Absorbed is removed as possibility** The scope's Absorbed outcome compared β(2024) with and without the education and Hispanic slopes. In 2000–2020 data its conditions already hold in 2020: the no-slopes β(2020) is 1.773 (WCR p = 0.050), the primary β(2020) is 0.716 (WCR p = 0.258), and their ratio is 0.40. This was checked first, and it would be mostly absorbed in 2024. The primary model already contains the education and Hispanic slopes, so its Δ is already net of them. Instead, an interpretation row will be reported with the result: Δ and β(2024) from the primary and the no-slopes models, with WCR intervals, and the difference of the two Δ values. For reference, 2016 trhough 2020: Δ = 0.430 (primary) and 0.488 (no-slopes). The slopes account for the level gap built up from 2004 to 2016, not for the 2016 through 2020 change.
+
+**Reported with the result** β(2024) and its interval; the 1992 and 1996 leads, with individual WCR p-values and the analytic state-clustered joint Wald test (2000–2020 values: WCR p = 0.19 and 0.55; joint p = 0.23; a joint rejection at 0.10 is stated as a threat to the design); the first-stage F; the 2012 vs 2008 comparison (already seen in 2000–2020 data: β(2012) − β(2008) = −0.07 in the primary model, so it is reported as descriptive, not as a test).
+
+## 5. Power and the likely outcome
+
+- **Stand-in for the 2020 through 2024 interval** (2024 untested as of Dec. 4): the 2016 through 2020 change in the primary model (`qa_stage7b.txt`). Δ = 0.430; analytic SE 0.195, state-clustered interval [0.049, 0.812], p = 0.032; WCR interval [−0.057, 0.890], p = 0.093. The WCR half-width is 0.473, 1.24 times the analytic one.
+- **Minimum detectable effects** (80% power, 5% two-sided, WCR width): 2.80 × 0.473 / 1.96 = 0.68 points per SD for the change, and 2.80 × 1.239 / 1.96 = 1.77 for the level β(2024). The level MDE is more than twice the 2020 estimate, so a level-only test would most likly be inconclusive. This is why Δ is the primary.
+- **What the effects can show** (normal approximation, `rule_probabilities.csv`):
+
+  | True Δ | Weakened | Held (of which "held and grew") | Inconclusive |
+  |---|---|---|---|
+  | +0.358 (grew by half) | 0% | 84% (32%) | 16% |
+  | 0 (held exactly) | 2.5% | 32% (2.5%) | 66% |
+  | −0.358 (lost half) | 32% | 2.5% | 66% |
+  | −0.716 (lost all) | 84% | 0% | 16% |
+
+- **Most likely outcome.** Held needs an estimate of Δ above about +0.12; Weakened needs one below about −0.47. If the gradient held exactly, the most likely result is Inconclusive (about 2:3).
+- **Threshold.** A looser Held threshold (ruling out losing all of the 2020 gradient: a lower bound above −0.716) would make Held likely when the real Δ is 0, but it would also make a halving show as "Held" about 30% of the time. The stricter threshold will be used to avoid this.
+
+## 6. Design B: long differences (Autor et al.)
+
+- Already replicated: their Table 5.
+- **Extension** the same two specifications, column 2 (bivariate 2SLS) and column 6 (full controls: industry, 1992 and 1996 votes, division dummies, demographics), on their 3,107 counties, weights `totvote_2000pres`, commuting-zone clusters, with the dependent variable R share 2024 − R share 2000. The 2024 votes come from the fixed MIT returns, mapped to their county codes. Their `shnr_pres` variables match stage 6 outcome(correlation 0.99999 with this project's `r_share` in 2000 and 2016).
+- **Reading:** the 2000 through 2024 coefficient is compared with the 2000through 2016 coefficient on the same votes. This aligns with the design A result.
+
+## 7. Robustness
+
+Additional tests to check for robustness
+1. Unweighted.
+2. Year fixed effects only; state × year fixed effects.
+3. Part I's time-varying controls instead of baseline × year (2000–2024, without leads; Connecticut 2024 uses the carried-forward values, `ct_carried`).
+4. Clustering by commuting zone; two-way by state and commuting zone (137 of 722 commuting zones cross state lines).
+5. Without Connecticut.
+6. Raw MIT votes, and Algara and Amlani votes for 2000–2020.
+7. Split by 2000 majority non-Hispanic white vs majority-minority units. Autor et al. apply this split to House and donor outcomes, not presidential votes, so this is an extension to their work.
+8. Pooled post-period models (Part I's form) with break years 2008 and 2012. A 2010 break cannot be told apart from 2012 in presidential data.
+9. Baseline set without graduate share.
+
+## 8. Limitations in advance
+
+- 2016, 2020 and 2024 all have Trump on the ballot. County data lacks the ability to separate a realignment from a Trump-specific effect.
+- No PNTR robustness check available due to it being a working paper without published data.
+- Bootstrap inference is used with the 49 clusters, and the power is limited.
+- Autor et al. does not contain tariff exposure data due to also being a working paper. This will be substituted with another paper and data by Blanchard, Bown, and Chor.  
+- Blanchard, Bown, and Chor data only covers tariffs in force by October 2018, and not the 2019 ones.
+
+## 9. Procedure after prespec commit
+
+1. Exploratory analysis of Tariff exposure by Blanchard, Bown and Chor. If their data is suitable, this will be applied as additional robustness checks and will be added to design B as a tariff column.
+2. Two more scripts will be created, 04b and 07c for building tariff exposure and robustness check respectively.
+3. Continuation of data analysis past 07c: 08a will estimate the trade gradient through 2020 and use it to predict 2024 swing. Then 08b will add `panel_leads` and estimate the baseline-by-year IV event study with division by year fixed effects, weighted. Δ = β(2024) - β(2020) and its wild-clustered bootstrap interval will be computed, with β(2024) given as the secondary result.
+4. After the results are interpreted a write-up will be written and submitted alongside the packaged repository for replication.

@@ -1,0 +1,110 @@
+Stage 5b QA log (votes-only panel with 1992 and 1996 leads)
+Run: 2026-12-04 19:45
+
+## 1. 1990s codes recoded to Part 2 units
+# A tibble: 5 × 3
+  fips  fips_unit reason                                                
+  <chr> <chr>     <chr>                                                 
+1 12025 12086     Dade FL to Miami-Dade (1997)                          
+2 46113 46102     Shannon SD renamed Oglala Lakota (2015)               
+3 51515 51019     Bedford city VA into Bedford County                   
+4 51560 51903     Clifton Forge VA into Alleghany (2001), BEA area 51903
+5 51780 51083     South Boston VA into Halifax County (1995)            
+
+## 2. Algara and Amlani units per year, and units not in the Part 2 panel
+# A tibble: 3 × 4
+   year n_units not_in_panel combined_rows
+  <dbl>   <int>        <int>         <int>
+1  1992    3083            0            26
+2  1996    3083            0            25
+3  2000    3083            0            25
+
+## 3. Part 2 units with no 1992 or 1996 votes
+# A tibble: 2 × 3
+  fips_unit state_po  year
+  <chr>     <chr>    <dbl>
+1 08014     CO        1992
+2 08014     CO        1996
+
+## 4. 2000 Republican share: Algara and Amlani vs the fixed MIT panel
+# A tibble: 1 × 4
+  units  corr over_0.5pt max_abs_diff
+  <int> <dbl>      <int>        <dbl>
+1  3083     1          0        0.246
+
+## 5. Census division vs Autor et al. reg_* dummies (single matches by FIPS)
+# A tibble: 1 × 2
+  units_checked agree
+          <int> <int>
+1          3054  3054
+
+## 6. Rows, units and complete rows by year
+# A tibble: 9 × 5
+   year  rows with_votes complete mean_r_share
+  <dbl> <int>      <int>    <int>        <dbl>
+1  1992  3084       3083     3079         50.4
+2  1996  3084       3083     3079         50.5
+3  2000  3084       3083     3079         58.8
+4  2004  3084       3084     3079         60.9
+5  2008  3084       3084     3079         57.8
+6  2012  3084       3084     3079         60.9
+7  2016  3084       3084     3079         66.8
+8  2020  3084       3084     3079         66.3
+9  2024  3084       3084     3079         68.0
+
+## 7. Event-study columns: each expo_xYYYY equals z_exposure in its own year only
+# A tibble: 1 × 3
+  check                                                                     
+  <chr>                                                                     
+1 max |expo_xYYYY - z_exposure| in year YYYY, and max |expo_xYYYY| elsewhere
+  own_year other_years
+     <dbl>       <dbl>
+1        0           0
+
+## 8. Columns
+fips_unit
+state_po
+division
+year
+dem
+rep
+two_party
+r_share
+vote_source
+czone
+exposure
+instrument
+manuf_share
+votes_2000
+has_exposure
+z_exposure
+z_instrument
+z_manuf_share
+majority_white_2000
+base_poverty_rate
+base_log_median_income
+base_log_density
+base_college_share
+base_grad_share
+base_pct_nh_white
+base_pct_black
+base_pct_hispanic
+base_median_age
+expo_x1992
+inst_x1992
+expo_x1996
+inst_x1996
+expo_x2004
+inst_x2004
+expo_x2008
+inst_x2008
+expo_x2012
+inst_x2012
+expo_x2016
+inst_x2016
+expo_x2020
+inst_x2020
+expo_x2024
+inst_x2024
+has_votes
+complete

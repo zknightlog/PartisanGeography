@@ -27,9 +27,9 @@ part1_controls <- c("poverty_rate", "median_income", "pop_density", "college_sha
 
 
 typed_targets <- tribble(
-	~model, 			~se_type, 	~term, 				~estimate, 	~sts_error, ~nobs,
+	~model, 			~se_type, 	~term, 				~estimate, 	~std_error, ~nobs,
 	"FE log density", 	"iid", 		"log_pop_density", 	4.803, 		0.454, 		24468,
-	"FE log density", 	"iid", 		"poverty_rate", 	03.29, 		0.021,		24468,
+	"FE log density", 	"iid", 		"poverty_rate", 	0.329, 		0.021,		24468,
 	"FE log density", 	"iid", 		"college_share", 	0.571,		0.020, 		24468
 )
 
@@ -41,7 +41,13 @@ extra_unit_codes <- tribble(
 	"51560", "51903"	# Clifton : Alleghany
 )
 
-start_qa_log <- function(title, x = NULL, path = paths$qa_log) {
+start_qa_log <- function(path) {
+	write_lines(c("Stage 6 QA log",
+				paste("Run:",format(Sys.time(), "%Y-%m-%d %H:%M"))), path)
+}
+
+
+qa_log <- function(title, x = NULL, path = paths$qa_log) {
 	if (is.null(x)) {
 		body <- character()
    } else if (is.character(x)) {
@@ -234,7 +240,7 @@ build_bridge <- function(fits, returns_path, panel_part1_path, panel_main_path, 
 	steps <- list(
 		list("B0", "Part 1 panel as stored (Algara and Amlani votes)",
 			"dem_two_party_share", iv),
-		list("B1", "B0 with MIT votes in place of Algara and Almani",
+		list("B1", "B0 with MIT votes in place of Algara and Amlani",
 			"mit_d_share", b1_data),
 		list("B2", "Rebuilt Part 2 panel, Part 1's single-county units",
 			"d_share", filter(p2_part1, unit %in% part1_as_units)),

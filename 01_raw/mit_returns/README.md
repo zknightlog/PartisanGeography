@@ -5,4 +5,3 @@ File(s): countypres_2000-2024.csv (data); County Presidential Returns 2000-2024.
 Version: 20260225 (the `version` column in the file)
 Downloaded on: by October 6, 2026 (file date)
 Used by: scripts/02_clean_returns.R (main vote source for Part II)
-Notes: See decisions 2, 10, 12 and 18 for how ballot modes, FIPS codes and missing counts are handled.

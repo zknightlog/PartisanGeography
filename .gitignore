@@ -1,4 +1,4 @@
-00_admin/*
+00_admin/archive
 01_raw/*/*
 !01_raw/*/README.md
 .RData

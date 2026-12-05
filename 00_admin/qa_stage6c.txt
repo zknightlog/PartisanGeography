@@ -1,0 +1,51 @@
+Stage 6c QA log (inference tool test)
+Run: 2026-12-04 19:45
+fwildclusterboot 0.14.3 | fixest 0.14.0
+
+## 1. IV estimate and state-clustered inference
+# A tibble: 2 × 6
+  model                                                         nobs states
+  <chr>                                                        <int>  <int>
+1 P1: Part 1 Model 3 (B0), Democratic share, $1,000 per worker 18324     49
+2 P2: Part 2 B5 with vote fixes, Republican share, per SD      18474     49
+  iv_estimate iv_se_state iv_p_state
+        <dbl>       <dbl>      <dbl>
+1      -0.890       0.818      0.282
+2       0.722       0.651      0.273
+
+## 2. Reduced form: analytic state-clustered p vs WCR bootstrap p (Webb weights, B = 9999, seed 20261204)
+# A tibble: 2 × 7
+  model                                                        rf_estimate
+  <chr>                                                              <dbl>
+1 P1: Part 1 Model 3 (B0), Democratic share, $1,000 per worker      -0.563
+2 P2: Part 2 B5 with vote fixes, Republican share, per SD            0.538
+  rf_se_state rf_p_state rf_p_wcr rf_ci_wcr_lo rf_ci_wcr_hi
+        <dbl>      <dbl>    <dbl>        <dbl>        <dbl>
+1       0.520      0.285    0.411       -1.88         0.421
+2       0.487      0.275    0.398       -0.372        1.76 
+
+## 2b. Demeaned lm() coefficient equals the fixest two-way FE coefficient
+# A tibble: 2 × 4
+  model                                                        rf_estimate
+  <chr>                                                              <dbl>
+1 P1: Part 1 Model 3 (B0), Democratic share, $1,000 per worker      -0.563
+2 P2: Part 2 B5 with vote fixes, Republican share, per SD            0.538
+  rf_lm_coef equal
+       <dbl> <lgl>
+1     -0.563 TRUE 
+2      0.538 TRUE 
+
+## 3. First-stage F: iid vs cluster-robust Wald F (unscaled; one instrument)
+# A tibble: 2 × 4
+  model                                                         iid_f
+  <chr>                                                         <dbl>
+1 P1: Part 1 Model 3 (B0), Democratic share, $1,000 per worker 17824.
+2 P2: Part 2 B5 with vote fixes, Republican share, per SD      18055.
+  county_wald_f state_wald_f
+          <dbl>        <dbl>
+1          823.         146.
+2          850.         152.
+
+## 3b. Note
+Stage 6 reported only the iid F (17,824 for Part 1). The state-clustered Wald F
+is the one to report for state-clustered inference.
