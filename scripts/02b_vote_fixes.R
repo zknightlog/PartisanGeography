@@ -9,7 +9,7 @@ library(tibble)
 library(here)
 
 out_dir <- here("03_analysis")
-fec_dir <- here("01_raw", "fec_certified")
+fec_dir <- here("01_raw", "fec_check")
 
 paths <- list(
 	county  = here("02_intermediate", "returns_county_year.rds"),
@@ -25,7 +25,7 @@ tie_tolerance   <- 0.0001
 ny_fusion_years <- c(2004, 2012)
 
 fec_tables <- tribble(
-  ~year, ~file,                       ~table,
+  ~year, ~file,                       ~sheet,
   2004,  "federalelections2004.xls",  "Table 2. Pres Elec & Pop Vote",
   2008,  "federalelections2008.xls",  "Table 2. Electoral &  Pop Vote",
   2012,  "federalelections2012.xls",  "Table 2. Electoral &  Pop Vote",
