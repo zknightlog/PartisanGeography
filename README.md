@@ -2,7 +2,7 @@
 
 *Did the Post-2012 Shift Hold? Trade Exposure and County-Level Presidential Voting, 2000–2024*
 
-Set up November 2oth, 2026. 
+Set up November 20th, 2026. 
 
 ```
 00_admin/         download manifest, decisions log, QA log
