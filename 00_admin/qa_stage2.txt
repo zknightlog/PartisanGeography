@@ -1,5 +1,5 @@
 Stage 2 QA log
-Run: 2026-12-04 18:47
+Run: 2026-12-07 20:55
 
 ## Raw file
 Rows: 94151 | version: 20260225

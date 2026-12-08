@@ -1,5 +1,5 @@
 Stage 7a QA log (design comparison, 2000-2020 and 1992/1996 leads)
-Run: 2026-12-04 19:48
+Run: 2026-12-07 20:58
 
 ## 1. Estimation samples (complete rows, year <= 2020)
 # A tibble: 8 × 3

@@ -15,7 +15,7 @@ paths <- list(
 	panel_part1 = file.path(panel_dir, "panel_part1.rds"),
 	panel_main 	= file.path(panel_dir, "panel_main.rds"),
 	out_dir 	= out_dir,
-	qa_log 		= here("00_admin", "qa_stage6.txt")
+	log_qa 		= here("00_admin", "qa_stage6.txt")
 )
 
 
@@ -47,7 +47,7 @@ start_qa_log <- function(path) {
 }
 
 
-qa_log <- function(title, x = NULL, path = paths$qa_log) {
+log_qa <- function(title, x = NULL, path = paths$log_qa) {
 	if (is.null(x)) {
 		body <- character()
    } else if (is.character(x)) {
@@ -346,7 +346,7 @@ save_outputs <- function(target_tbl, bridge_tbl, recon_tbl, out_dir) {
 
 
 dir.create(paths$out_dir, FALSE, TRUE)
-start_qa_log(paths$qa_log)
+start_qa_log(paths$log_qa)
 setFixest_notes(FALSE)
 
 crosswalk   <- read_crosswalk(paths$crosswalk)
@@ -371,7 +371,7 @@ log_qa("1b. Model 3 with Republican share (100 - Democratic share) as outcome",
 bridge <- build_bridge(fits, paths$returns, paths$panel_part1, paths$panel_main, unit_lookup, combo_units)
 
 log_qa(paste0("2. B1: Part 1 sample rows with no MIT match (dropped): ", bridge$b1_unmatched))
-log_qa("2. Bridge, 2000-2020, trade x post-2012 (IV), exposure in $1,000 per worker",
+log_qa("2. Bridge, 2000-2020, trade by post-2012 (IV), exposure in $1,000 per worker",
 		bridge$table |> mutate(across(c(estimate, se_county, se_state, p_state), \(x) round(x, 4)), 
 										first_stage_F = round(first_stage_F, 1)))
 

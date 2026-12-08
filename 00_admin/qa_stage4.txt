@@ -1,5 +1,5 @@
 Stage 4 QA log
-Run: 2026-12-04 18:57:00
+Run: 2026-12-07 20:56:20
 
 ## 1. Autor et al. file: rows, duplicates, missing values
 # A tibble: 1 × 3

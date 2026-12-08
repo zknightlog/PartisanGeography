@@ -1,5 +1,5 @@
 Stage 6 QA log
-Run: 2026-12-04 21:25
+Run: 2026-12-07 20:57
 
 ## 1a. Part I targets vs fixest refit (match = within half a unit of the last printed digit)
 # A tibble: 30 × 10
@@ -79,7 +79,7 @@ Run: 2026-12-04 21:25
 
 ## 2. B1: Part 1 sample rows with no MIT match (dropped): 0
 
-## 2. Bridge, 2000-2020, trade x post-2012 (IV), exposure in $1,000 per worker
+## 2. Bridge, 2000-2020, trade by post-2012 (IV), exposure in $1,000 per worker
 # A tibble: 6 × 10
   step  description                                        estimate se_county
   <chr> <chr>                                                 <dbl>     <dbl>

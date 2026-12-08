@@ -1,5 +1,5 @@
 Stage 7b QA log (inference for the primary design, 2016 -> 2020 stand-in)
-Run: 2026-12-04 20:44
+Run: 2026-12-07 20:58
 fwildclusterboot 0.14.3 | fixest 0.14.0
 
 ## 1. Cross-section

@@ -1,5 +1,5 @@
 Stage 5 QA log
-Run:2026-12-04 19:44:58
+Run:2026-12-07 20:56:43
 
 ## 1. Input sizes
 # A tibble: 3 × 4

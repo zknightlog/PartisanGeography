@@ -1,5 +1,5 @@
 Stage 6b QA log (Autor et al. 2020 Table 5 replication)
-Run: 2026-12-04 19:45
+Run: 2026-12-07 20:57
 
 ## 1. Autor et al. county file
 # A tibble: 1 × 3

@@ -1,5 +1,5 @@
-Stage 7c QA log (tariff-exposure robustness row, 200-2020 check)
-Run: 2026-12-07 20:10:16
+Stage 7c QA log (tariff-exposure robustness row, 2000-2020 check)
+Run: 2026-12-07 20:59:07
 
 ## 1. Common sample
 # A tibble: 1 × 3

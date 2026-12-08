@@ -41,7 +41,7 @@ Sources for every number below: `00_admin/qa_log.md` (entries up to December 4, 
 
 **Sample:** 3,079 analysis units (3,084 minus Hawaii's 4 counties and Broomfield CO, which have no exposure), elections 1992–2024, base year 2000. Votes: Algara and Amlani for 1992 and 1996; MIT with some fixes for 2000–2024.
 
-**Specification:** an IV event study. Exposure × year (`expo_x1992` … `expo_x2024`, exposure per unweighted SD, decision 25) is instrumented by instrument × year (`inst_x…`). Unit fixed effects plus Census division by year fixed effects. 2000 baseline controls by year: poverty rate, log median income, log density, college share, graduate share, non-Hispanic white, Black, Hispanic, median age.
+**Specification:** an IV event study. Exposure by year (`expo_x1992` … `expo_x2024`, exposure per unweighted SD, decision 25) is instrumented by instrument by year (`inst_x…`). Unit fixed effects plus Census division by year fixed effects. 2000 baseline controls by year: poverty rate, log median income, log density, college share, graduate share, non-Hispanic white, Black, Hispanic, median age.
 
 **Weights:** 2000 presidential votes (`votes_2000`, from Autor et al.).
 
@@ -56,7 +56,7 @@ Sources for every number below: `00_admin/qa_log.md` (entries up to December 4, 
 1. **Primary: Δ = β(2024) − β(2020)**, the change in the trade gradient from 2020 to 2024. In this design, Δ equals the slope from regressing each unit's 2020 to 2024 swing (or residual swing; the national change is mostly absorbed) on exposure with the same controls and weights. Checked on 2016 through 2020: 0.4304909 both ways. Here are the possible outcomes: held = 0, growing = positive, fading = negative.
 2. **Secondary: β(2024)**, the level of the 2024 gradient relative to 2000.
 3. **Reference level L = β(2020) = 0.716** (primary model, already estimated). "Half the 2020 gradient" means 0.358. This is the updated scope of the original propspectus' undefined "2016 to 2020 level".
-4. **"No education or Hispanic slopes" model:** the primary model without the `base_college_share`, `base_grad_share` and `base_pct_hispanic` × year terms. The reason for the slopeless model is to show the trade estimate without them. It is used only for the interpretation row in Section 4.
+4. **"No education or Hispanic slopes" model:** the primary model without the `base_college_share`, `base_grad_share` and `base_pct_hispanic` by year terms. The reason for the slopeless model is to show the trade estimate without them. It is used only for the interpretation row in Section 4.
 
 ## 4. Decisions while analyzing data
 
@@ -89,15 +89,15 @@ All intervals are 95% WCR bootstrap intervals for Δ from the primary model, in 
 ## 6. Design B: long differences (Autor et al.)
 
 - Already replicated: their Table 5.
-- **Extension** the same two specifications, column 2 (bivariate 2SLS) and column 6 (full controls: industry, 1992 and 1996 votes, division dummies, demographics), on their 3,107 counties, weights `totvote_2000pres`, commuting-zone clusters, with the dependent variable R share 2024 − R share 2000. The 2024 votes come from the fixed MIT returns, mapped to their county codes. Their `shnr_pres` variables match stage 6 outcome(correlation 0.99999 with this project's `r_share` in 2000 and 2016).
+- **Extension** the same two specifications, column 2 (bivariate 2SLS) and column 6 (full controls: industry, 1992 and 1996 votes, division dummies, demographics), on their 3,107 counties, weights `totvote_2000pres`, commuting-zone clusters, with the dependent variable R share 2024 − R share 2000. The 2024 votes come from the fixed MIT returns, mapped to their county codes. Their `shnr_pres` variables match stage 6 outcome (correlation 0.99999 with this project's `r_share` in 2000 and 2016).
 - **Reading:** the 2000 through 2024 coefficient is compared with the 2000through 2016 coefficient on the same votes. This aligns with the design A result.
 
 ## 7. Robustness
 
 Additional tests to check for robustness
 1. Unweighted.
-2. Year fixed effects only; state × year fixed effects.
-3. Part I's time-varying controls instead of baseline × year (2000–2024, without leads; Connecticut 2024 uses the carried-forward values, `ct_carried`).
+2. Year fixed effects only; state by year fixed effects.
+3. Part I's time-varying controls instead of baseline by year (2000–2024, without leads; Connecticut 2024 uses the carried-forward values, `ct_carried`).
 4. Clustering by commuting zone; two-way by state and commuting zone (137 of 722 commuting zones cross state lines).
 5. Without Connecticut.
 6. Raw MIT votes, and Algara and Amlani votes for 2000–2020.
@@ -119,3 +119,11 @@ Additional tests to check for robustness
 2. Two more scripts will be created, 04b and 07c for building tariff exposure and robustness check respectively.
 3. Continuation of data analysis past 07c: 08a will estimate the trade gradient through 2020 and use it to predict 2024 swing. Then 08b will add `panel_leads` and estimate the baseline-by-year IV event study with division by year fixed effects, weighted. Δ = β(2024) - β(2020) and its wild-clustered bootstrap interval will be computed, with β(2024) given as the secondary result.
 4. After the results are interpreted a write-up will be written and submitted alongside the packaged repository for replication.
+
+## 10. Addendum (December 7, 2026): tariff exposure
+
+Data: Blanchard, Bown, and Chor (2024), JIE replication file (`workfile_Jan24.dta`). It reproduces their Table 1 Panel C. Measures US Tariff Shock less autos, retalitory tariff shock, and estimated 2-18 MFP farm payments. All three are in $1,000 per person aged 15-64, combined into units with `pop1564_16` weights and standardized over the sample units. Coverage is 2,078 of 3,079 units (DC has no measure).
+- Robustness row 10: the primary model plus US by year and Retalitory by year. Reported: Δ and β(2024) with WCR intecals, the tariff coefficients, and the Section 4 bucket under this model next to the primary bucket. Variant: the same model plus MFP by year.
+- 2000-2020 check (`qa_stage7c.txt`): β(2020) goes from 0.739 to 0.764, and the 2016 through 2020 change from 0.431 to 0.362 (WCR p from 0.092 to 0.168). In the placebos, the US measure is clean before 2018, but the retaliation and MFP measures track older trendss. Their coeficients are therefore treated as controls rather than tariff effects.
+- Design B tariff colum: column 6 plust he US and Retalitory shocks on 3,106 counties (Miami-Dade recoded from 12086 to 12025 and DC dropped). for 2000 to 2016 and 2000 to 2024.
+- The tariffs partly responded to the same industrial decline, so this row may absorb part of the trade effect. For ths reason this additional data is used for a sensitivity and robustness check and not for the primary model. 
