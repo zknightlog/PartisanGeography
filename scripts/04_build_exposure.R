@@ -34,10 +34,10 @@ paths <- list(
 # Autor et al. columns to readable names
 adh_vars <- c(
   czone       = "czone",
-  exposure    = "d_imp_usch_pd_0008",       # change in Chinese imports per worker, 2000-2008
-  instrument  = "d_imp_otch_lag_pd_0008",   # same, other high-income countries (lagged employment)
-  manuf_share = "l_shind_manuf_cbp",        # manufacturing employment share, start of period
-  votes_2000  = "totvote_2000pres"          # total presidential votes, 2000
+  exposure    = "d_imp_usch_pd_0008",		# change in Chinese imports per worker, 2000-2008
+  instrument  = "d_imp_otch_lag_pd_0008",	# same, other high-income countries (lagged employment)
+  manuf_share = "l_shind_manuf_cbp",		# manufacturing employment share, start of period
+  votes_2000  = "totvote_2000pres"			# total presidential votes, 2000
 )
 
 # old codes not in stage 2
