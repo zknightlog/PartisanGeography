@@ -43,7 +43,7 @@ swings <- tribble(
 
 
 start_qa_log <- function(path) {
-	write_lines(c("Stage 4 QA log", 
+	write_lines(c("Stage 7c QA log (tariff-exposure robustness row, 200-2020 check)", 
 				  paste("Run:", format(Sys.time(), "%Y-%m-%d %H:%M:%S"))), path)
 }
 
