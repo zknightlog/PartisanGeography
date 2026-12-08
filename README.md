@@ -38,11 +38,17 @@ Sources for every number below: `00_admin/qa_log.md` (entries up to December 4, 
 ## 2. Primary model
 
 **Outcome:** Republican two-party share, `r_share = 100 × R / (R + D)`. Part I used Democratic share so the only difference is the change in sign.
+
 **Sample:** 3,079 analysis units (3,084 minus Hawaii's 4 counties and Broomfield CO, which have no exposure), elections 1992–2024, base year 2000. Votes: Algara and Amlani for 1992 and 1996; MIT with some fixes for 2000–2024.
+
 **Specification:** an IV event study. Exposure × year (`expo_x1992` … `expo_x2024`, exposure per unweighted SD, decision 25) is instrumented by instrument × year (`inst_x…`). Unit fixed effects plus Census division by year fixed effects. 2000 baseline controls by year: poverty rate, log median income, log density, college share, graduate share, non-Hispanic white, Black, Hispanic, median age.
+
 **Weights:** 2000 presidential votes (`votes_2000`, from Autor et al.).
+
 **Inference:** 49 state clusters. Each estimand is computed as one regression with one row per unit. In this design, β(t) − β(s) equals the IV regression of the swing y(t) − y(s) on exposure (instrumented), the baseline controls and division dummies, with the same weights (`qa_stage7b.txt`: equal to the panel estimate on every testt). The p-values and 95% intervals come from a WCR bootstrap of the reduced form (swing on instrument, controls and division dummies, weighted `lm()`). Webb weights, B = 9,999, seed 20261204 set with both `set.seed()` and `dqrng::dqset.seed()`, `fwildclusterboot` 0.14.3. The interval for the IV estimate is the reduced-form interval divided by the first stage coefficient (0.734 on 2000–2020 data). The IV estimate == reduced form / first stage, and the first stage is the same for every swing because it does not involve votes. This treats the first stage as known (state-clustered F ≈ 150). Due to this approximation, near -0.358, this could move the interval bound by about 0.03. Analytic state-clustered SEs and intervals are given alongside.
+
 **Robustness rows outside this form** (Part I's time-varying controls, pooled post-period models) use the 06c route for the bootstrap: fixed effects removed by weighted demeaning (`fixest::demean`), then `lm()`. Two-way state and commuting-zone clustering is analytic only.
+
 **First-stage strength:** the cross-sectional first stage (exposure on instrument, controls and division dummies, weighted), with the state-clustered Wald F next to the iid F.
 
 ## 3. Estimands
