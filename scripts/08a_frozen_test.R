@@ -64,11 +64,7 @@ unit_cross_section <- function(leads) {
 		left_join(votes, join_by(fips_unit))
 }
 
-add_swing <- function(leads) {
-	votes <- leads |>
-		select(fips_unit, year, r_share) |>
-		pivot_wider(names_from = year, values_from = r_share, names_prefix = "r_")
-	leads |>
-		filter(year == 2000L) |>
-		select(fips_unit, state_po, division, votes_2000, z_exposure. z_instrument)
+add_swing <- function(cs, y1, y0) {
+	cs$swing <- cs[[paste0("r_", y1)]] - cs[[paste0("r_", y0)]]
+	cs$resid_swing <- cs$swing - weighted.mean(cs$swing, cs$votes_2000)
 }
