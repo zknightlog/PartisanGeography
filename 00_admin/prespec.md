@@ -1,5 +1,7 @@
 # Pre-Spec
 
+> **Temporarily deprecated (December 9, 2026).** This file is frozen as committed on December 4 (`123182b`) and is no longer updated. The working pre-spec is the "Pre-Spec" section of the main `README.md` (including the Section 10 tariff addendum, `30ba5c3`, and later dated clarifications). At the final README commit, this file will be replaced with that version. Until then, read `README.md`.
+
 *Did the Post-2012 Shift Hold? Trade Exposure and County-Level Presidential Voting, 2000–2024*
 
 *Status: DRAFT, December 4, 2026. This pre-spec acts as a mid analysis draft which outlines the fixes for the 20xx through 2020 tests before any 2024 estimate is run and the process/stage decisions.

@@ -144,7 +144,7 @@ Additional tests to check for robustness
 
 ## 10. Addendum (December 7, 2026): tariff exposure
 
-Data: Blanchard, Bown, and Chor (2024), JIE replication file (`workfile_Jan24.dta`). It reproduces their Table 1 Panel C. Measures US Tariff Shock less autos, retalitory tariff shock, and estimated 2-18 MFP farm payments. All three are in $1,000 per person aged 15-64, combined into units with `pop1564_16` weights and standardized over the sample units. Coverage is 2,078 of 3,079 units (DC has no measure).
+Data: Blanchard, Bown, and Chor (2024), JIE replication file (`workfile_Jan24.dta`). It reproduces their Table 1 Panel C. Measures US Tariff Shock less autos, retalitory tariff shock, and estimated 2018 MFP farm payments. All three are in $1,000 per person aged 15-64, combined into units with `pop1564_16` weights and standardized over the sample units. Coverage is 3,078 of 3,079 units (DC has no measure).
 - Robustness row 10: the primary model plus US by year and Retalitory by year. Reported: Δ and β(2024) with WCR intecals, the tariff coefficients, and the Section 4 bucket under this model next to the primary bucket. Variant: the same model plus MFP by year.
 - 2000-2020 check (`qa_stage7c.txt`): β(2020) goes from 0.739 to 0.764, and the 2016 through 2020 change from 0.431 to 0.362 (WCR p from 0.092 to 0.168). In the placebos, the US measure is clean before 2018, but the retaliation and MFP measures track older trendss. Their coeficients are therefore treated as controls rather than tariff effects.
 - Design B tariff colum: column 6 plust he US and Retalitory shocks on 3,106 counties (Miami-Dade recoded from 12086 to 12025 and DC dropped). for 2000 to 2016 and 2000 to 2024.

@@ -13,7 +13,7 @@ out_dir <- here("03_analysis")
 paths <- list(
 	leads 	= file.path(out_dir, "panel_leads.rds"),
 	out_dir = out_dir,
-	qa_log  = file.path(out_dir, "qa_stage8a.txt")
+	qa_log  = here("00_admin", "qa_stage8a.txt")
 )
 
 boot_reps <- 9999L

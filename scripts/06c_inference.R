@@ -1,5 +1,9 @@
+library(dplyr)
+library(readr)
+library(tibble)
 library(fixest)
 library(fwildclusterboot)
+library(here)
 
 out_dir <- here("03_analysis")
 
@@ -93,7 +97,7 @@ first_stage_strength <- function(data) {
 
 demean_for_boot <- function(data) {
   vars <- c("outcome", "instrument_post", part1_controls)
-  demeaned <- demean(as.matrix(data[vars]), f = data[c("unit", "year")])
+  demeaned <- fixest::demean(as.matrix(data[vars]), f = data[c("unit", "year")])
   out <- as.data.frame(demeaned)
   out$state <- data$state
   out
