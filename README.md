@@ -1,6 +1,6 @@
-# Research Project II: PartisanGeography working folder
+# Research Project II: PartisanGeography working repository
 
-*Did the Post-2012 Shift Hold? Trade Exposure and County-Level Presidential Voting, 2000–2024*
+*Did the relationship between local Chinese import exposure and Republican presidential vote share persist in 2024, once national swing, educational composition, and demographic change are held constant?*
 
 Set up November 20th, 2026. 
 
@@ -12,20 +12,23 @@ Set up November 20th, 2026.
 scripts/          numbered scripts, all in R (tidyverse for data build, fixest for estimation)
 ```
 
+## Explanation of key ideas
+
+- **County-level data**. Each row of the data is one county (or small group of counties) in one presidential election. Nothing here says or has the ability to say anything about individual voters. County data can show where votes moved from and to, but not why voters changed their mind.
+- **Trade Exposure**. For each county, a number from Autor, Dorn, Hanson, and Majlesi (2020) measuring how much its local industries competed with Chinese imports between 2000 and 2008. A county effected by import, like one that contains lots of factories, scores very high. A college town may not score very high. I standardize it so that "1 SD" means one typical sized step up in exposure.
+- **β (beta)**. This is the slope and is the main unit of measurement. It answers: for each election how much more Republican did a high exposure county swing, compared to a lower exposed county, per 1 SD of exposure, measured relative to the year 2000? This is expressed in percentage points of vote share.
+- **Δ (delta)**. Delta is the change in β between two elections. The primary test is `Δ = β(2024) - β(2020)`. If Δ is about zero, the pattern held. IF Δ is clearly negative, it faded, and vise versa if it grew.
+- **Why Δ and not β(2024)**? Testing the level of β(2024) would need a very large effect to detect. Testing the change is much more sensitive, because the same counties appear in both years and much of the noise cancels out.
+- **IV**. Exposure 
+
 # Pre-Spec
-
-*Did the Post-2012 Shift Hold? Trade Exposure and County-Level Presidential Voting, 2000–2024*
-
-*Status: DRAFT, December 4, 2026. This pre-spec acts as a mid analysis draft which outlines the fixes for the 20xx through 2020 tests before any 2024 estimate is run and the process/stage decisions.
-
-Sources for every number below: `00_admin/qa_log.md` (entries up to December 4, 2026), with outputs in `03_analysis`
 
 ## 1. What is already established
 
 - **Part I replicated** (−0.890 in Democratic share, so +0.890 in Republican share). The bridge to Part 2 units, outcome and year mapping, with the vote fixes, gives +0.894 in $1,000 units (+0.722 per SD). State-clustered p = 0.27.
 - **Autor et al. (2020) Table 5 replicated** (including the bivariate 2SLS 2000–2008 estimate of 1.541 and the full-control 2000–2016 estimate of 1.708).
 - **Vote data corrected**: New York 2004 and 2012 fusion lines, 25 county-years settled by certified FEC state totals, and one missing county (Clifton Forge VA, 2000).
-- **Inference:** with 49 state clusters, the wild cluster bootstrap p-value runs far above the analytic one (Part I reduced form: 0.285 analytic, 0.411 bootstrap; the primary model's 2016->2020 change: 0.032 analytic, 0.093 bootstrap).
+- **Inference:** with 49 state clusters, the wild cluster bootstrap p-value runs far above the analytic one (Part I reduced form: 0.285 analytic, 0.411 bootstrap; the primary model's 2016 through 2020 change: 0.032 analytic, 0.093 bootstrap).
 - **Primary model, 2000–2020** (from the design comparison, `qa_stage7a.txt`; points of R share per SD of exposure, state-clustered SEs):
 
   | Term | 1992 | 1996 | 2000 | 2004 | 2008 | 2012 | 2016 | 2020 |
@@ -37,7 +40,7 @@ Sources for every number below: `00_admin/qa_log.md` (entries up to December 4, 
 
 ## 2. Primary model
 
-**Outcome:** Republican two-party share, `r_share = 100 × R / (R + D)`. Part I used Democratic share so the only difference is the change in sign.
+**Outcome:** Republican two-party share, `r_share = 100 × R / (R + D)`.
 
 **Sample:** 3,079 analysis units (3,084 minus Hawaii's 4 counties and Broomfield CO, which have no exposure), elections 1992–2024, base year 2000. Votes: Algara and Amlani for 1992 and 1996; MIT with some fixes for 2000–2024.
 
@@ -45,9 +48,9 @@ Sources for every number below: `00_admin/qa_log.md` (entries up to December 4, 
 
 **Weights:** 2000 presidential votes (`votes_2000`, from Autor et al.).
 
-**Inference:** 49 state clusters. Each estimand is computed as one regression with one row per unit. In this design, β(t) − β(s) equals the IV regression of the swing y(t) − y(s) on exposure (instrumented), the baseline controls and division dummies, with the same weights (`qa_stage7b.txt`: equal to the panel estimate on every testt). The p-values and 95% intervals come from a WCR bootstrap of the reduced form (swing on instrument, controls and division dummies, weighted `lm()`). Webb weights, B = 9,999, seed 20261204 set with both `set.seed()` and `dqrng::dqset.seed()`, `fwildclusterboot` 0.14.3. The interval for the IV estimate is the reduced-form interval divided by the first stage coefficient (0.734 on 2000–2020 data). The IV estimate == reduced form / first stage, and the first stage is the same for every swing because it does not involve votes. This treats the first stage as known (state-clustered F ≈ 150). Due to this approximation, near -0.358, this could move the interval bound by about 0.03. Analytic state-clustered SEs and intervals are given alongside.
+**Inference:** This design analyzes 49 state clusters, in which, β(t) − β(s) equals the IV regression of the swing y(t) − y(s) on exposure (instrumented), the baseline controls and division dummies, with the same weights (`qa_stage7b.txt`: equal to the panel estimate on every testt). The p-values and 95% intervals come from a WCR bootstrap of the reduced form (swing on instrument, controls and division dummies, weighted `lm()`). Webb weights, B = 9,999, seed 20261204 set with both `set.seed()` and `dqrng::dqset.seed()`, `fwildclusterboot` 0.14.3. The interval for the IV estimate is the reduced-form interval divided by the first stage coefficient (0.734 on 2000–2020 data). The first stage is the same for every swing because it does not involve votes. This treats the first stage as known (state-clustered F ≈ 150). Due to this approximation, near -0.358, this could move the interval bound by about 0.03. Analytic state-clustered SEs and intervals are given alongside.
 
-**Robustness rows outside this form** (Part I's time-varying controls, pooled post-period models) use the 06c route for the bootstrap: fixed effects removed by weighted demeaning (`fixest::demean`), then `lm()`. Two-way state and commuting-zone clustering is analytic only.
+**Robustness rows** (row 3, Part I's time varying controls; row 8, pooled post period models) cannot be written as one swing regression per unit, so their bootstrap follows 06c. `fwildclusterboot` cannot read fixest fixed effect models, so the reduced form's variabless are demeaned with `fixest::demean()` and the bootstrap runs on `lm()` without an intercept. This should give the same coefficient as the fixest modl. For these rows, the demeaning uses the row's own fixed effects, that being unit and division by year, and the 200 vote weights, and the `lm()` uses the same weights. 06c checked this on unweighted and with unit and year effect, so 06 checks again that the `lm()` coefficient equals the fixest coefficient. Two way state and commuting zone clustering is analytic only.
 
 **First-stage strength:** the cross-sectional first stage (exposure on instrument, controls and division dummies, weighted), with the state-clustered Wald F next to the iid F.
 
