@@ -1,6 +1,6 @@
 # Research Project II: PartisanGeography working repository
 
-*Did the relationship between local Chinese import exposure and Republican presidential vote share persist in 2024, once national swing, educational composition, and demographic change are held constant?*
+*Did the relationship between local Chinese import exposure and Republican presidential vote share persist in 2024, once national swing, educational composition, and demographic change are held constant?* 
 
 Set up November 20th, 2026. 
 
@@ -19,7 +19,26 @@ scripts/          numbered scripts, all in R (tidyverse for data build, fixest f
 - **β (beta)**. This is the slope and is the main unit of measurement. It answers: for each election how much more Republican did a high exposure county swing, compared to a lower exposed county, per 1 SD of exposure, measured relative to the year 2000? This is expressed in percentage points of vote share.
 - **Δ (delta)**. Delta is the change in β between two elections. The primary test is `Δ = β(2024) - β(2020)`. If Δ is about zero, the pattern held. IF Δ is clearly negative, it faded, and vise versa if it grew.
 - **Why Δ and not β(2024)**? Testing the level of β(2024) would need a very large effect to detect. Testing the change is much more sensitive, because the same counties appear in both years and much of the noise cancels out.
-- **IV**. Exposure 
+- **IV**. Places that lost factories may differ in other ways. Following Autor et al., exposure is predicted (instrumented) with Chinese import growth into other rich countries, which is unlikely to be driven by US local politics. This is what allows this project to use trade exposure not just correlationally. This is still a conditional claim however.
+- **Fixed effects**. These are statistical adjustments that compare like with like. Unit fixed effects mean each county is compared with itself over time. Division by year fixed effects means counties are only compared with other counties in the same Census division in the same election, so a regional wave doesn't muddy trade effect.
+- **Controls**. County characteristics measured at the 2000 baseline (poverty, income, density, education, race and ethnicity, age). Baseline values are used because the trade shock itself changed things like poverty and population, which would muddy post measurements.
+- **Standard errors, intervals, and p-values**. The confidence interval is the range of values the data can't rule out, and the p-value says how surprising the estimate would be if the true effect were zero.
+- **State clustering and the wild cluster bootstrap**. Counties in the same state are not independent, so errors are grouped by state (49 groups: 48 states plus DC). With only 49 groups, the usual formulas would be far too optimistic. A wild cluster bootstrap re-runs the analysis 9,999 times with randomly flipped state-level noise to get more accurate intervals. This is the main inference method, and the standard analytical formulas are reported next to it.
+- **Minimum detectable effect (MDE)**. The smalledst true effect of this study would catch about 80% of the time. It is used to tell whether a null result means "nothing happened" or just "this data is inconclusive."
+
+# Expectations
+
+All based on the 95% bootstrap interval for Δ. The threshold is `-0.358`, which is half of β(2020) (`0.716`).
+- **Weakened**: the whole interval is below zero and Δ is at least 0.358 points below zero (i.e. the pattern shrank by at least half).
+- **Held**: the interval's lower end is above -0.358. The data rules out a loss of half the 2020 pattern.
+- **Inconclusive**: Typically Δ isn't clearly negative, but the interval is too wide to rule out a drop.
+An earlier fourth outcome, "Absorbed" (the pattern is explained away by education and Hispanic population shares), was dropped, because its conditions already hold in the 2020 data. It is reported as an interpretation row instead.
+
+With 49 state clusters, the study can reliably detect a change of about 0.68 points per SD, and a level of about 1.77 points per SD. If the pattern held exactly (Δ = 0), the most likely outcome is "Inconclusive" (roughly 66% likely). The strict threshold was chosen because a looser one would produce "Held" more often but would also mislabel a halving as "Held" about 30% of the time. Details follow in the pre-spec.
+
+```
+script list, data sources list, reproduction steps, to follow. Also a complete README to replace the pre-spec.
+```
 
 # Pre-Spec
 
@@ -130,3 +149,7 @@ Data: Blanchard, Bown, and Chor (2024), JIE replication file (`workfile_Jan24.dt
 - 2000-2020 check (`qa_stage7c.txt`): β(2020) goes from 0.739 to 0.764, and the 2016 through 2020 change from 0.431 to 0.362 (WCR p from 0.092 to 0.168). In the placebos, the US measure is clean before 2018, but the retaliation and MFP measures track older trendss. Their coeficients are therefore treated as controls rather than tariff effects.
 - Design B tariff colum: column 6 plust he US and Retalitory shocks on 3,106 counties (Miami-Dade recoded from 12086 to 12025 and DC dropped). for 2000 to 2016 and 2000 to 2024.
 - The tariffs partly responded to the same industrial decline, so this row may absorb part of the trade effect. For ths reason this additional data is used for a sensitivity and robustness check and not for the primary model. 
+
+
+Symbol Legend
+Δ β
