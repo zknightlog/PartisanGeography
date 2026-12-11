@@ -69,7 +69,7 @@ script list, data sources list, reproduction steps, to follow. Also a complete R
 
 **Inference:** This design analyzes 49 state clusters, in which, β(t) − β(s) equals the IV regression of the swing y(t) − y(s) on exposure (instrumented), the baseline controls and division dummies, with the same weights (`qa_stage7b.txt`: equal to the panel estimate on every testt). The p-values and 95% intervals come from a WCR bootstrap of the reduced form (swing on instrument, controls and division dummies, weighted `lm()`). Webb weights, B = 9,999, seed 20261204 set with both `set.seed()` and `dqrng::dqset.seed()`, `fwildclusterboot` 0.14.3. The interval for the IV estimate is the reduced-form interval divided by the first stage coefficient (0.734 on 2000–2020 data). The first stage is the same for every swing because it does not involve votes. This treats the first stage as known (state-clustered F ≈ 150). Due to this approximation, near -0.358, this could move the interval bound by about 0.03. Analytic state-clustered SEs and intervals are given alongside.
 
-**Robustness rows** (row 3, Part I's time varying controls; row 8, pooled post period models) cannot be written as one swing regression per unit, so their bootstrap follows 06c. `fwildclusterboot` cannot read fixest fixed effect models, so the reduced form's variabless are demeaned with `fixest::demean()` and the bootstrap runs on `lm()` without an intercept. This should give the same coefficient as the fixest modl. For these rows, the demeaning uses the row's own fixed effects, that being unit and division by year, and the 200 vote weights, and the `lm()` uses the same weights. 06c checked this on unweighted and with unit and year effect, so 06 checks again that the `lm()` coefficient equals the fixest coefficient. Two way state and commuting zone clustering is analytic only.
+**Robustness rows** (row 3, Part I's time varying controls; row 8, pooled post period models) cannot be written as one swing regression per unit, so their bootstrap follows 06c. `fwildclusterboot` cannot read fixest fixed effect models, so the reduced form's variabless are demeaned with `fixest::demean()` and the bootstrap runs on `lm()` without an intercept. This should give the same coefficient as the fixest modl. For these rows, the demeaning uses the row's own fixed effects, that being unit and division by year, and the 200 vote weights, and the `lm()` uses the same weights. 06c checked this on unweighted and with unit and year effect, so the 08 scripts check again that the `lm()` coefficient equals the fixest coefficient. Two way state and commuting zone clustering is analytic only.
 
 **First-stage strength:** the cross-sectional first stage (exposure on instrument, controls and division dummies, weighted), with the state-clustered Wald F next to the iid F.
 
@@ -130,9 +130,9 @@ Additional tests to check for robustness
 ## 8. Limitations in advance
 
 - 2016, 2020 and 2024 all have Trump on the ballot. County data lacks the ability to separate a realignment from a Trump-specific effect.
-- No PNTR robustness check available due to it being a working paper without published data.
+- No PNTR robustness check available due to the inability to port the Stata build.
 - Bootstrap inference is used with the 49 clusters, and the power is limited.
-- Autor et al. does not contain tariff exposure data due to also being a working paper. This will be substituted with another paper and data by Blanchard, Bown, and Chor.  
+- Autor et al. does not contain tariff exposure data due to being a working paper. This will be substituted with another paper and data by Blanchard, Bown, and Chor.  
 - Blanchard, Bown, and Chor data only covers tariffs in force by October 2018, and not the 2019 ones.
 
 ## 9. Procedure after prespec commit

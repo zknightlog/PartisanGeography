@@ -67,4 +67,6 @@ unit_cross_section <- function(leads) {
 add_swing <- function(cs, y1, y0) {
 	cs$swing <- cs[[paste0("r_", y1)]] - cs[[paste0("r_", y0)]]
 	cs$resid_swing <- cs$swing - weighted.mean(cs$swing, cs$votes_2000)
+	cs
 }
+
