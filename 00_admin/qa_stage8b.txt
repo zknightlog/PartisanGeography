@@ -1,0 +1,140 @@
+Stage 8b QA log (primary IV event study, 1992-2024)
+Run: 2026-12-13 01:17
+fwildclusterboot 0.14.3 | fixest 0.14.0
+
+## 1. Samples
+# A tibble: 1 × 5
+  panel_rows elections units states divisions
+       <int>     <int> <int>  <int>     <int>
+1      27711         9  3079     49         9
+
+## 2a. Check: cross-section IV = panel
+# A tibble: 20 × 5
+   model     estimand           estimate panel_estimate equal
+   <chr>     <chr>                 <dbl>          <dbl> <lgl>
+ 1 primary   Delta: 2024 - 2020  -0.219         -0.219  TRUE 
+ 2 primary   beta(2024)           0.497          0.497  TRUE 
+ 3 primary   beta(2020)           0.716          0.716  TRUE 
+ 4 primary   lead 1992           -0.548         -0.548  TRUE 
+ 5 primary   lead 1996           -0.110         -0.110  TRUE 
+ 6 primary   2012 - 2008         -0.0668        -0.0668 TRUE 
+ 7 primary   beta(2004)          -0.433         -0.433  TRUE 
+ 8 primary   beta(2008)           0.127          0.127  TRUE 
+ 9 primary   beta(2012)           0.0602         0.0602 TRUE 
+10 primary   beta(2016)           0.285          0.285  TRUE 
+11 no_slopes Delta: 2024 - 2020  -0.154         -0.154  TRUE 
+12 no_slopes beta(2024)           1.62           1.62   TRUE 
+13 no_slopes beta(2020)           1.77           1.77   TRUE 
+14 no_slopes lead 1992           -0.538         -0.538  TRUE 
+15 no_slopes lead 1996           -0.266         -0.266  TRUE 
+16 no_slopes 2012 - 2008         -0.0982        -0.0982 TRUE 
+17 no_slopes beta(2004)          -0.0331        -0.0331 TRUE 
+18 no_slopes beta(2008)           0.673          0.673  TRUE 
+19 no_slopes beta(2012)           0.574          0.574  TRUE 
+20 no_slopes beta(2016)           1.29           1.29   TRUE 
+
+## 2b. Check: Delta + WCR = 08a
+# A tibble: 2 × 4
+  source estimate ci_wcr_lo ci_wcr_hi
+  <chr>     <dbl>     <dbl>     <dbl>
+1 08a      -0.219    -0.598     0.276
+2 08b      -0.219    -0.598     0.276
+
+## 2c. Check: panel coefficients 1992-2020 = 07b (SEs can move slightly in the small N sample)
+# A tibble: 14 × 6
+   model      year estimate diff_estimate se_state   diff_se
+   <chr>     <dbl>    <dbl>         <dbl>    <dbl>     <dbl>
+ 1 primary    1992   -0.548      3.5 e-12    0.324 0.0000081
+ 2 primary    1996   -0.11       3.60e-12    0.177 0.0000044
+ 3 primary    2004   -0.433      3.7 e-12    0.223 0.0000056
+ 4 primary    2008    0.127      3.8 e-12    0.444 0.000011 
+ 5 primary    2012    0.06       3.8 e-12    0.411 0.00001  
+ 6 primary    2016    0.285      4   e-12    0.438 0.000011 
+ 7 primary    2020    0.716      4.1 e-12    0.544 0.000014 
+ 8 no_slopes  1992   -0.538      1.3 e-12    0.326 0.0000059
+ 9 no_slopes  1996   -0.266      1.4 e-12    0.191 0.0000035
+10 no_slopes  2004   -0.033      1.4 e-12    0.251 0.0000045
+11 no_slopes  2008    0.673      1.5 e-12    0.508 0.0000092
+12 no_slopes  2012    0.574      1.5 e-12    0.483 0.0000087
+13 no_slopes  2016    1.28       1.5 e-12    0.617 0.000011 
+14 no_slopes  2020    1.77       1.7 e-12    0.744 0.000013 
+
+## 2d. Check: WCR p & interval for beta(2020) & leads = 07b
+# A tibble: 6 × 5
+  model     estimand   p_wcr p_wcr_07b equal
+  <chr>     <chr>      <dbl>     <dbl> <lgl>
+1 primary   beta(2020) 0.258     0.258 TRUE 
+2 primary   lead 1992  0.194     0.194 TRUE 
+3 primary   lead 1996  0.549     0.549 TRUE 
+4 no_slopes beta(2020) 0.05      0.05  TRUE 
+5 no_slopes lead 1992  0.208     0.208 TRUE 
+6 no_slopes lead 1996  0.179     0.179 TRUE 
+
+## 3. Event study, 1992-2024 (base 2000; R share per SD of exposure; WCR: Webb, B = 9999, seed 20261204)
+# A tibble: 18 × 7
+   model      year estimate se_state ci_state         p_wcr ci_wcr         
+   <chr>     <int>    <dbl>    <dbl> <chr>            <dbl> <chr>          
+ 1 no_slopes  1992   -0.538    0.326 [-1.176, 0.101]  0.208 [-1.415, 0.23] 
+ 2 no_slopes  1996   -0.266    0.191 [-0.64, 0.109]   0.179 [-0.752, 0.112]
+ 3 no_slopes  2000    0       NA     base            NA     base           
+ 4 no_slopes  2004   -0.033    0.251 [-0.525, 0.459]  0.897 [-0.529, 0.619]
+ 5 no_slopes  2008    0.673    0.508 [-0.324, 1.669]  0.208 [-0.474, 1.792]
+ 6 no_slopes  2012    0.574    0.483 [-0.371, 1.52]   0.254 [-0.513, 1.631]
+ 7 no_slopes  2016    1.28     0.617 [0.077, 2.494]   0.078 [-0.164, 2.567]
+ 8 no_slopes  2020    1.77     0.744 [0.315, 3.231]   0.05  [-0.001, 3.289]
+ 9 no_slopes  2024    1.62     0.765 [0.12, 3.118]    0.075 [-0.17, 3.258] 
+10 primary    1992   -0.548    0.324 [-1.184, 0.088]  0.194 [-1.41, 0.219] 
+11 primary    1996   -0.11     0.177 [-0.458, 0.237]  0.549 [-0.542, 0.252]
+12 primary    2000    0       NA     base            NA     base           
+13 primary    2004   -0.433    0.223 [-0.87, 0.004]   0.111 [-0.902, 0.149]
+14 primary    2008    0.127    0.444 [-0.744, 0.998]  0.775 [-0.844, 1.174]
+15 primary    2012    0.06     0.411 [-0.746, 0.866]  0.89  [-0.852, 1.012]
+16 primary    2016    0.285    0.438 [-0.574, 1.145]  0.531 [-0.757, 1.248]
+17 primary    2020    0.716    0.544 [-0.35, 1.781]   0.258 [-0.625, 1.853]
+18 primary    2024    0.497    0.586 [-0.651, 1.645]  0.436 [-0.919, 1.781]
+
+## 4. Primary model. Bucket for Delta (threshold L/2 = 0.358)
+# A tibble: 6 × 9
+  estimand           role              estimate p_state p_wcr ci_state       
+  <chr>              <chr>                <dbl>   <dbl> <dbl> <chr>          
+1 Delta: 2024 - 2020 primary             -0.219   0.218 0.336 [-0.563, 0.125]
+2 beta(2024)         secondary            0.497   0.401 0.436 [-0.651, 1.645]
+3 beta(2020)         reference level L    0.716   0.194 0.258 [-0.35, 1.781] 
+4 lead 1992          placebo lead        -0.548   0.098 0.194 [-1.184, 0.088]
+5 lead 1996          placebo lead        -0.11    0.537 0.549 [-0.458, 0.237]
+6 2012 - 2008        descriptive         -0.067   0.611 0.618 [-0.323, 0.189]
+  ci_wcr          bucket         near_cutoff
+  <chr>           <chr>          <lgl>      
+1 [-0.598, 0.276] "Inconclusive" FALSE      
+2 [-0.919, 1.781] ""             NA         
+3 [-0.625, 1.853] ""             NA         
+4 [-1.41, 0.219]  ""             NA         
+5 [-0.542, 0.252] ""             NA         
+6 [-0.356, 0.19]  ""             NA         
+
+## 4b. Joint analytic state-clustered Wald test of 1992 and 1996 leads
+# A tibble: 2 × 2
+  model     leads_joint_p
+  <chr>             <dbl>
+1 primary           0.227
+2 no_slopes         0.118
+
+## 4c. First-stage F, cross-section (weighted exposure on instrument, controls, division dummies)
+# A tibble: 2 × 4
+  model     iid_f state_wald_f first_stage
+  <chr>     <dbl>        <dbl>       <dbl>
+1 primary   3784.         129.       0.734
+2 no_slopes 3805.         135.       0.73 
+
+## 5. Interpretation row: primary vs no education or Hispanic slopes
+# A tibble: 4 × 5
+  estimand           model     estimate p_wcr ci_wcr         
+  <chr>              <chr>        <dbl> <dbl> <chr>          
+1 Delta: 2024 - 2020 no_slopes   -0.154 0.506 [-0.552, 0.341]
+2 Delta: 2024 - 2020 primary     -0.219 0.336 [-0.598, 0.276]
+3 beta(2024)         no_slopes    1.62  0.075 [-0.17, 3.258] 
+4 beta(2024)         primary      0.497 0.436 [-0.919, 1.781]
+
+## 5b. Difference of the two Deltas
+Delta(primary) - Delta(no-slopes) = -0.065
+2016 -> 2020 reference: 0.430 - 0.488 = -0.058.
