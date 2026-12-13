@@ -49,7 +49,6 @@ paths <- list(
 
 elections <- seq(2000L, 2024L, by = 4L)
 
-# Codes that appear in the covariate sources but not in the Stage 2 crosswalk.
 extra_unit_codes <- tribble(
   ~fips,   ~unit,   ~reason,
   "46113", "46102", "Shannon County SD, old code (Oglala Lakota since 2015)",
@@ -59,7 +58,6 @@ extra_unit_codes <- tribble(
   "15901", "15009", "BEA's code for Maui + Kalawao"
 )
 
-# NHGIS column codes, renamed to something readable (codebooks B85.txt, CV4.txt).
 educ_codes <- c(
   ed_lt9 = "B85AA", ed_9to12 = "B85AB", ed_hs = "B85AC", ed_some_col = "B85AD",
   ed_assoc = "B85AE", ed_ba = "B85AF", ed_grad = "B85AG"
@@ -70,8 +68,6 @@ race_codes <- c(
   h_other = "CV4AI", h_multi = "CV4AJ"
 )
 
-# Which NHGIS window(s) feed each election, and with what weight (decision 6).
-# 2004 is the midpoint of Census 2000 and ACS 2006-2010.
 year_map_main <- tribble(
   ~year, ~nhgis_year,  ~weight,
   2000L, "2000",       1,
@@ -93,7 +89,6 @@ year_map_part1 <- tribble(
   2020L, "2016-2020",  1
 )
 
-# Connecticut 2024: latest source year that still uses the old counties (decisions 3, 15).
 ct_carry_from <- list(saipe = 2020L, bea = 2023L, nhgis = "2017-2021")
 
 nhgis_vars <- c("college_share", "grad_share", "pct_nh_white", "pct_black",
@@ -112,192 +107,182 @@ start_qa_log <- function(path) {
 }
 
 log_qa <- function(title, x = NULL, path = paths$qa_log) {
-  if (is.null(x)) {
-    body <- character()
-  } else if (is.character(x)) {
-    body <- x
-  } else {
-    body <- capture.output(print(as_tibble(x), n = Inf, width = Inf))
-  }
-  write_lines(c("", paste("##", title), body), path, append = TRUE)
-  message("QA: ", title)
-  invisible(x)
+	if (is.null(x)) {
+		body <- character()
+	} else if (is.character(x)) {
+		body <- x
+	} else {
+		body <- capture.output(print(as_tibble(x), n = Inf, width = Inf))
+	}
+	write_lines(c("", paste("##", title), body), path, append = TRUE)
+	message("QA: ", title)
+	invisible(x)
 }
 
-# "12,345" or "(D)" -> number or NA
+
 to_number <- function(x) suppressWarnings(as.numeric(str_remove_all(x, ",")))
 
-# "1" -> "01"; text such as footnotes becomes "NA" and is filtered out later
 pad_code <- function(x, width) suppressWarnings(str_pad(as.integer(x), width, pad = "0"))
 
-# Weighted mean that skips pairs where either value or weight is missing.
 weighted_mean <- function(x, w) {
-  ok <- !is.na(x) & !is.na(w)
-  if (!any(ok)) return(NA_real_)
-  sum(x[ok] * w[ok]) / sum(w[ok])
+	ok <- !is.na(x) & !is.na(w)
+	if (!any(ok)) return(NA_real_)
+	sum(x[ok] * w[ok]) / sum(w[ok])
 }
 
 make_unit_lookup <- function(crosswalk_path, extra) {
-  read_csv(crosswalk_path, col_types = cols(.default = col_character())) |>
-    select(fips, unit) |>
-    bind_rows(select(extra, fips, unit))
+	read_csv(crosswalk_path, col_types = cols(.default = col_character())) |>
+		select(fips, unit) |>
+		bind_rows(select(extra, fips, unit))
 }
 
-# Counties not in the lookup are their own unit.
 add_unit <- function(df, lookup, fips_col = fips) {
-  df |>
-    left_join(lookup, join_by({{ fips_col }} == fips)) |>
-    mutate(fips_unit = coalesce(unit, {{ fips_col }})) |>
-    select(-unit)
+	df |>
+		left_join(lookup, join_by({{ fips_col }} == fips)) |>
+		mutate(fips_unit = coalesce(unit, {{ fips_col }})) |>
+		select(-unit)
 }
 
-# ---- Step 1: SAIPE poverty and median household income --------------------------
-
-# 2004 onward: Excel, with a few title rows above the header.
 read_saipe_xls <- function(path, year) {
-  top        <- read_excel(path, col_names = FALSE, n_max = 6, .name_repair = "minimal")
-  header_row <- detect_index(seq_len(nrow(top)),
-                             \(i) any(str_detect(unlist(top[i, ]), "^State FIPS"), na.rm = TRUE))
+	top			<- read_excel(path, col_names = FALSE, n_max = 6, .name_repair = "minimal")
+	header_row 	<- detect_index(seq_len(nrow(top)),
+								\(i) any(str_detect(unlist(top[i, ]), "^State FIPS"), na.rm = TRUE))
 
-  raw  <- read_excel(path, skip = header_row - 1, col_types = "text", .name_repair = "minimal")
-  pick <- function(pattern) raw[[str_which(names(raw), pattern)[1]]]
+	raw 	<- read_excel(path, skip = header_row - 1, col_types = "text", .name_repair = "minimal")
+	pick 	<- function(pattern) raw[[str_which(names(raw), pattern)[1]]]
 
-  tibble(
-    st     = pick("^State FIPS"),
-    co     = pick("^County FIPS"),
-    pov_n  = pick("^Poverty Estimate,? All Ages"),
-    pov_rt = pick("^Poverty Percent,? All Ages"),
-    medinc = pick("^Median Household Income"),
-    year   = year
-  )
+	tibble(
+		st     = pick("^State FIPS"),
+		co     = pick("^County FIPS"),
+		pov_n  = pick("^Poverty Estimate,? All Ages"),
+		pov_rt = pick("^Poverty Percent,? All Ages"),
+		medinc = pick("^Median Household Income"),
+		year   = year
+	)
 }
 
-# 2000: fixed-order text fields separated by spaces, county name last.
 read_saipe_dat <- function(path, year) {
-  fields <- str_split(str_trim(read_lines(path)), "\\s+")
-  tibble(
-    st     = map_chr(fields, 1),
-    co     = map_chr(fields, 2),
-    pov_n  = map_chr(fields, 3),
-    pov_rt = map_chr(fields, 6),
-    medinc = map_chr(fields, 21),
-    year   = year
-  )
+	fields <- str_split(str_trim(read_lines(path)), "\\s+")
+	tibble(
+		st 		= map_chr(fields, 1),
+		co 		= map_chr(fields, 2),
+		pov_n 	= map_chr(fields, 3),
+		pov_rt 	= map_chr(fields, 6),
+		medinc 	= map_chr(fields, 21),
+		year 	= year
+	)
 }
 
 read_saipe <- function(path, year) {
-  if (str_ends(path, "\\.dat")) read_saipe_dat(path, year) else read_saipe_xls(path, year)
+	if (str_ends(path, "\\.dat")) read_saipe_dat(path, year) 
+	else read_saipe_xls(path, year)
 }
 
 clean_saipe <- function(raw) {
-  raw |>
-    mutate(st = pad_code(st, 2), co = pad_code(co, 3)) |>
-    filter(!is.na(st), !is.na(co), co != "000") |>          # drop US, state and footnote rows
-    mutate(across(c(pov_n, pov_rt, medinc), to_number),
-           fips         = str_c(st, co),
-           pov_universe = pov_n / (pov_rt / 100))           # people the rate is out of
+	raw |>
+		mutate(st = pad_code(st, 2), co = pad_code(co, 3)) |>
+		filter(!is.na(st), !is.na(co), co != "000") |>
+		mutate(across(c(pov_n, pov_rt, medinc), to_number),
+				fips 			= str_c(st, co),
+				pov_universe 	= pov_n / (pov_rt / 100))
 }
+
 
 saipe_to_units <- function(saipe, lookup) {
-  saipe |>
-    add_unit(lookup) |>
-    summarize(
-      # one county: keep the published rate; several: pool the counts
-      poverty_rate  = if (n() == 1) first(pov_rt)
-                      else 100 * sum(pov_n, na.rm = TRUE) / sum(pov_universe, na.rm = TRUE),
-      median_income = weighted_mean(medinc, pov_universe),
-      .by = c(fips_unit, year)
-    )
+	saipe |>
+		add_unit(lookup) |>
+		summarize(
+			poverty_rate 	= if (n() == 1) first(pov_rt)
+								else 100 * sum(pov_n, na.rm = TRUE) / sum(pov_universe, na.rm = TRUE),
+			median_income 	= weighted_mean(medinc, pov_universe),
+			.by = c(fips_unit, year)
+		)
 }
 
-# ---- Step 2: BEA population and per capita income --------------------------------
-
 read_bea <- function(path) {
-  read_csv(path, col_types = cols(.default = col_character()), progress = FALSE) |>
-    suppressWarnings() |>                                   # footer notes have 1 column
-    mutate(GeoFIPS = str_trim(str_remove_all(GeoFIPS, '"'))) |>
-    filter(nchar(GeoFIPS) == 5, str_sub(GeoFIPS, 3, 5) != "000", LineCode %in% c("2", "3")) |>
-    select(GeoFIPS, GeoName, LineCode, all_of(as.character(2000:2024))) |>
-    pivot_longer(all_of(as.character(2000:2024)), names_to = "year", values_to = "value",
-                 names_transform = as.integer, values_transform = to_number) |>
-    pivot_wider(names_from = LineCode, values_from = value) |>
-    rename(population = `2`, pc_income = `3`)
+	read_csv(path, col_types = cols(.default = col_character()), progress = FALSE) |>
+		suppressWarnings() |>
+		mutate(GeoFIPS = str_trim(str_remove_all(GeoFIPS, '"'))) |>
+		filter(nchar(GeoFIPS) == 5, str_sub(GeoFIPS, 3, 5) != "000", LineCode %in% c("2", "3")) |>
+		select(GeoFIPS, GeoName, LineCode, all_of(as.character(2000:2024))) |>
+		pivot_longer(all_of(as.character(2000:2024)), 
+					names_to = "year", 
+					values_to = "value",
+					names_transform = as.integer, 
+					values_transform = to_number) |>
+		pivot_wider(names_from = LineCode, 
+					values_from = value) |>
+		rename(population = `2`, 
+				pc_income = `3`)
 }
 
 bea_to_units <- function(bea, lookup) {
-  bea |>
-    filter(!is.na(population)) |>
-    add_unit(lookup, fips_col = GeoFIPS) |>
-    summarize(population = sum(population),
-              pc_income  = weighted_mean(pc_income, population),
-              .by = c(fips_unit, year))
+	bea |>
+		filter(!is.na(population)) |>
+		add_unit(lookup, fips_col = GeoFIPS) |>
+		summarize(population 	= sum(population), 
+					pc_income 	= weighted_mean(pc_income, population), 
+					.by 		= c(fips_unit, year))
 }
-
-# ---- Step 3: land area ------------------------------------------------------------
 
 read_land_area <- function(path, lookup) {
-  read_tsv(path, col_types = cols(GEOID = col_character(), .default = col_guess()),
-           progress = FALSE) |>
-    rename_with(str_trim) |>                                # last header has trailing spaces
-    transmute(fips = str_pad(GEOID, 5, pad = "0"), land_sqmi = as.numeric(ALAND_SQMI)) |>
-    add_unit(lookup) |>
-    summarize(land_sqmi = sum(land_sqmi), .by = fips_unit)
+	read_tsv(path, col_types = cols(GEOID = col_character(), .default = col_guess()), progress = FALSE) |>
+		rename_with(str_trim) |>
+		transmute(fips = str_pad(GEOID, 5, pad = "0"), land_sqmi = as.numeric(ALAND_SQMI)) |>
+		add_unit(lookup) |>
+		summarize(land_sqmi = sum(land_sqmi), .by = fips_unit)
 }
 
-# ---- Step 4: NHGIS education, race/ethnicity, median age -----------------------------
-
 read_nhgis <- function(path) {
-  read_csv(path, col_types = cols(.default = col_character()),
-           locale = locale(encoding = "latin1"), progress = FALSE) |>
-    filter(STATEFP != "72") |>                              # drop Puerto Rico
-    mutate(fips = str_c(STATEFP, COUNTYFP))
+	read_csv(path, col_types = cols(.default = col_character()),
+			locale = locale(encoding = "latin1"), progress = FALSE) |>
+		filter(STATEFP != "72") |>
+		mutate(fips = str_c(STATEFP, COUNTYFP))
 }
 
 read_nhgis_all <- function() {
-  educ <- read_nhgis(paths$nhgis_educ) |>
-    select(fips, YEAR, all_of(educ_codes)) |>
-    mutate(across(all_of(names(educ_codes)), as.numeric))
+	educ <- read_nhgis(paths$nhgis_educ) |>
+		select(fips, YEAR, all_of(educ_codes)) |>
+		mutate(across(all_of(names(educ_codes)), as.numeric))
 
-  race <- read_nhgis(paths$nhgis_race) |>
-    select(fips, YEAR, all_of(race_codes)) |>
-    mutate(across(all_of(names(race_codes)), \(x) replace_na(as.numeric(x), 0)))  # 1990 has no "two or more"
+	race <- read_nhgis(paths$nhgis_race) |>
+		select(fips, YEAR, all_of(race_codes)) |>
+		mutate(across(all_of(names(race_codes)), \(x) replace_na(as.numeric(x), 0)))
 
-  age <- read_nhgis(paths$nhgis_age) |>
-    transmute(fips, YEAR, median_age = as.numeric(AR9AA))
+	age <- read_nhgis(paths$nhgis_age) |>
+		transmute(fips, YEAR, median_age = as.numeric(AR9AA))
 
-  educ |>
-    full_join(race, join_by(fips, YEAR)) |>
-    full_join(age,  join_by(fips, YEAR))
+	educ |>
+		full_join(race, join_by(fips, YEAR)) |>
+		full_join(age,  join_by(fips, YEAR))
 }
 
 nhgis_to_units <- function(nh, lookup) {
-  count_cols <- c(names(educ_codes), names(race_codes))
+	count_cols <- c(names(educ_codes), names(race_codes))
 
-  nh |>
-    add_unit(lookup) |>
-    mutate(pop_race = rowSums(pick(all_of(names(race_codes))))) |>
-    summarize(
-      median_age = weighted_mean(median_age, pop_race),     # before pop_race is summed
-      across(all_of(c(count_cols, "pop_race")), \(x) sum(x, na.rm = TRUE)),
-      .by = c(fips_unit, YEAR)
-    ) |>
-    mutate(
-      ed_total      = ed_lt9 + ed_9to12 + ed_hs + ed_some_col + ed_assoc + ed_ba + ed_grad,
-      race_total    = nh_white + nh_black + nh_aian_api + nh_other + nh_multi +
-                      h_white + h_black + h_aian_api + h_other + h_multi,
-      college_share = 100 * (ed_ba + ed_grad) / ed_total,
-      grad_share    = 100 * ed_grad / ed_total,
-      pct_nh_white  = 100 * nh_white / race_total,
-      pct_black     = 100 * nh_black / race_total,
-      pct_hispanic  = 100 * (h_white + h_black + h_aian_api + h_other + h_multi) / race_total
-    ) |>
-    select(fips_unit, YEAR, all_of(nhgis_vars))
+	nh |>
+		add_unit(lookup) |>
+		mutate(pop_race = rowSums(pick(all_of(names(race_codes))))) |>
+		summarize(
+			median_age = weighted_mean(median_age, pop_race),
+			across(all_of(c(count_cols, "pop_race")), \(x) sum(x, na.rm = TRUE)),
+			.by = c(fips_unit, YEAR)
+		) |>
+		mutate(
+			ed_total 		= ed_lt9 + ed_9to12 + ed_hs + ed_some_col + ed_assoc + ed_ba + ed_grad,
+			race_total 		= nh_white + nh_black + nh_aian_api + nh_other + nh_multi +
+								h_white + h_black + h_aian_api + h_other + h_multi,
+			college_share 	= 100 * (ed_ba + ed_grad) / ed_total,
+			grad_share 		= 100 * ed_grad / ed_total,
+			pct_nh_white 	= 100 * nh_white / race_total,
+			pct_black 		= 100 * nh_black / race_total,
+			pct_hispanic 	= 100 * (h_white + h_black + h_aian_api + h_other + h_multi) / race_total
+		) |>
+		select(fips_unit, YEAR, all_of(nhgis_vars))
 }
 
 # ---- Step 5: put each source on the election years ----------------------------------
 
-# Each election's value is the weighted sum of its NHGIS window(s). A missing
-# window leaves the result NA instead of a half-weighted value.
 nhgis_on_elections <- function(nh_units, year_map) {
   year_map |>
     inner_join(nh_units, join_by(nhgis_year == YEAR), relationship = "many-to-many") |>
@@ -345,7 +330,7 @@ build_covariates <- function(year_map, units, saipe_u, bea_u, land_u, nh_u) {
       log_pop           = log(population),
       log_density       = log(population / land_sqmi),
       log_median_income = log(median_income),
-      across(all_of(z_vars), zscore, .names = "z_{.col}")    # pooled over all unit-years
+      across(all_of(z_vars), zscore, .names = "z_{.col}")
     ) |>
     relocate(state_po, .after = year) |>
     arrange(fips_unit, year)
