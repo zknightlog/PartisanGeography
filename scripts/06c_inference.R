@@ -169,6 +169,6 @@ log_qa("3. First-stage F: iid vs cluster-robust Wald F (unscaled; one instrument
 	   results |> select(model, iid_f, county_wald_f, state_wald_f))
 log_qa("3b. Note",
 	   c("Stage 6 reported only the iid F (17,824 for Part 1). The state-clustered Wald F",
-		 "is the one to report for state-clustered inference."))
+		 "is for state-clustered inference."))
 
 save_outputs(results, paths$out_dir)

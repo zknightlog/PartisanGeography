@@ -1,5 +1,5 @@
 Stage 6 QA log
-Run: 2026-12-07 20:57
+Run: 2026-12-12 20:40
 
 ## 1a. Part I targets vs fixest refit (match = within half a unit of the last printed digit)
 # A tibble: 30 × 10

@@ -1,5 +1,5 @@
 Stage 6c QA log (inference tool test)
-Run: 2026-12-07 20:58
+Run: 2026-12-12 20:42
 fwildclusterboot 0.14.3 | fixest 0.14.0
 
 ## 1. IV estimate and state-clustered inference
@@ -48,4 +48,4 @@ fwildclusterboot 0.14.3 | fixest 0.14.0
 
 ## 3b. Note
 Stage 6 reported only the iid F (17,824 for Part 1). The state-clustered Wald F
-is the one to report for state-clustered inference.
+is for state-clustered inference.

@@ -1,5 +1,5 @@
 Stage 8a QA log (frozen-through-2020 test, Delta = beta(2024) - beta(2020))
-Run: 2026-12-10 21:26
+Run: 2026-12-12 20:59
 fwildclusterboot 0.14.3 | fixest 0.14.0
 
 ## 1. Cross-section
