@@ -1,0 +1,94 @@
+Stage 8c QA log (Design B: Autor et al. long difference, 2000-2024)
+Run: 2026-12-14 14:02
+fixest 0.14.0
+
+## 1. Counties
+# A tibble: 1 × 4
+  states czones with_tariffs n_counties
+   <int>  <int>        <int>      <int>
+1     49    722         3106       3107
+
+## 1b. MIT vs Autor et al. R share
+# A tibble: 2 × 4
+   year  corr n_over_01 max_abs
+  <int> <dbl>     <int>   <dbl>
+1  2000 1.000         4    3.30
+2  2016 1.000         8    1.25
+
+## 1c. Counties where MIT and Autor et al. differ by > 0.1 points
+# A tibble: 12 × 3
+   fips  gap_2000 gap_2016
+   <chr>    <dbl>    <dbl>
+ 1 51005   -3.30     0    
+ 2 36009    0.215    0.004
+ 3 23029    0.001   -1.25 
+ 4 55051    0        0.135
+ 5 51019   -1.16    -0.001
+ 6 55075    0.001    0.361
+ 7 36121    0.245    0    
+ 8 36111    0.002    0.541
+ 9 36059   -0.002    0.14 
+10 55129   -0.001   -0.153
+11 55078   -0.001    0.111
+12 55067    0.003   -0.212
+
+## 2a. Check: Autor et al. votes, 2000-2016, equal to 06b test
+# A tibble: 2 × 7
+  column estimate se_cz     kp_f estimate_06b target   equal_06b
+  <chr>  <chr>    <chr>    <dbl> <chr>        <chr>    <lgl>    
+1 col2   3.862891 1.480406 188.  3.862891     3.862891 TRUE     
+2 col6   1.707907 0.904496  82.1 1.707907     1.707907 TRUE     
+
+## 2b. Check: 2016 to 2024 coeffs = (2000 to 2024) - (2000 to 2016)
+# A tibble: 2 × 5
+  column b_2000_2016 b_2000_2024 b_2016_2024       gap
+  <chr>        <dbl>       <dbl>       <dbl>     <dbl>
+1 col2          3.87        3.98       0.110 -7.55e-15
+2 col6          1.73        2.50       0.769  4.44e-14
+
+## 3. Design B (points of R share per $1,000 of exposure per worker; CZ clustered, 722 commuting zones; kp_f)
+# A tibble: 12 × 9
+   label                                column      estimate se_cz  p_cz  nobs
+   <chr>                                <chr>          <dbl> <dbl> <dbl> <int>
+ 1 Check: Autor et al. votes, 2000-2016 col2           3.86  1.48  0.009  3107
+ 2 Check: Autor et al. votes, 2000-2016 col6           1.71  0.904 0.059  3107
+ 3 Bridge: MIT votes, 2000-2016         col2           3.87  1.48  0.009  3107
+ 4 Bridge: MIT votes, 2000-2016         col6           1.73  0.901 0.055  3107
+ 5 Extension: MIT votes, 2000-2024      col2           3.98  1.36  0.004  3107
+ 6 Extension: MIT votes, 2000-2024      col6           2.50  1.13  0.027  3107
+ 7 Change: MIT votes, 2016-2024         col2           0.11  0.536 0.838  3107
+ 8 Change: MIT votes, 2016-2024         col6           0.769 0.423 0.07   3107
+ 9 Tariff sample, no tariffs            col6           1.90  0.913 0.038  3106
+10 Tariff sample, no tariffs            col6           2.64  1.14  0.021  3106
+11 Tariff column                        col6_tariff    2.01  0.961 0.037  3106
+12 Tariff column                        col6_tariff    2.69  1.19  0.024  3106
+    kp_f period    ci             
+   <dbl> <chr>     <chr>          
+ 1 188.  2000-2016 [0.961, 6.764] 
+ 2  82.1 2000-2016 [-0.065, 3.481]
+ 3 188.  2000-2016 [0.965, 6.77]  
+ 4  82.1 2000-2016 [-0.037, 3.494]
+ 5 188.  2000-2024 [1.303, 6.651] 
+ 6  82.1 2000-2024 [0.29, 4.704]  
+ 7 188.  2016-2024 [-0.941, 1.16] 
+ 8  82.1 2016-2024 [-0.06, 1.598] 
+ 9  82.4 2000-2016 [0.113, 3.691] 
+10  82.4 2000-2024 [0.409, 4.879] 
+11  78.4 2000-2016 [0.125, 3.893] 
+12  78.4 2000-2024 [0.355, 5.033] 
+
+## 3b. Tariff coefficients in the tariff column (points of R share per $1,000 per person aged 15-64)
+# A tibble: 4 × 4
+  term         estimate se_cz period   
+  <chr>           <dbl> <dbl> <chr>    
+1 tariff_us      -1.10  0.653 2000-2016
+2 tariff_retal    0.836 1.72  2000-2016
+3 tariff_us      -0.735 0.718 2000-2024
+4 tariff_retal    0.187 1.90  2000-2024
+
+## 4. Note
+The 2000 to 2024 coefficient against the 2000 to 2016 coefficient
+on the same votes; the 2016 to 2024 row is that difference with its own
+SE. Design B doesn't change the Design A bucket and corroborates it. Tariffs are
+2018 measures, so in the 2000 to 2016 row it shows what they pick up without
+tariffs in effect.
