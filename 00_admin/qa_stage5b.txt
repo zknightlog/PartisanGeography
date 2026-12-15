@@ -1,5 +1,5 @@
 Stage 5b QA log (votes-only panel with 1992 and 1996 leads)
-Run: 2026-12-14 23:18
+Run: 2026-12-14 23:57
 
 ## 1. 1990s codes recoded to Part 2 units
 # A tibble: 5 × 3

@@ -1,5 +1,5 @@
 Stage 3 QA log
-Run: 2026-12-14 23:18
+Run: 2026-12-14 23:57
 
 ## Analysis units (in sample)
 3084

@@ -1,5 +1,5 @@
 Stage 10 run-all
-Run started: 2026-12-14 23:17
+Run started: 2026-12-14 23:57
 Total time: 1.9 minutes
 
 1. Scripts (exit status 0 = ran to the end, NA = not reached)
@@ -7,22 +7,22 @@ Total time: 1.9 minutes
    stage script                      status minutes
    <chr> <chr>                        <int>   <dbl>
  1 2     02_clean_returns.R               0    0.12
- 2 03    03_build_covariates.R            0    0.23
- 3 2b    02b_vote_fixes.R                 0    0.11
+ 2 3     03_build_covariates.R            0    0.24
+ 3 2b    02b_vote_fixes.R                 0    0.13
  4 4     04_build_exposure.R              0    0.03
- 5 4b    04b_build_tariff_exposure.R      0    0.09
+ 5 4b    04b_build_tariff_exposure.R      0    0.1 
  6 5     05_build_panel.R                 0    0.04
  7 5b    05b_build_leads_panel.R          0    0.03
  8 6     06_replication_gate.R            0    0.09
  9 6b    06b_autor_replication.R          0    0.03
 10 6c    06c_inference.R                  0    0.05
 11 7a    07a_design_comparison.R          0    0.12
-12 7b    07b_primary_inference.R          0    0.07
+12 7b    07b_primary_inference.R          0    0.08
 13 7c    07c_tariff_check.R               0    0.05
-14 8a    08a_frozen_test.R                0    0.04
+14 8a    08a_frozen_test.R                0    0.05
 15 8b    08b_event_study.R                0    0.11
-16 8c    08c_design_b.R                   0    0.1 
-17 8d    08d_robustness.R                 0    0.28
+16 8c    08c_design_b.R                   0    0.11
+17 8d    08d_robustness.R                 0    0.29
 18 8e    08e_robustness_panel.R           0    0.15
 19 9     09_figures.R                     0    0.12
 
