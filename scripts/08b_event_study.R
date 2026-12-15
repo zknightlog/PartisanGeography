@@ -29,8 +29,8 @@ noslopes_drop <- c("base_college_share", "base_grad_share", "base_pct_hispanic")
 control_sets <- list(primary	= baseline_vars,
 					no_slopes 	= setdiff(baseline_vars, noslopes_drop))
 
-memo_level_2020	<- 0.716
-threshold		<- memo_level_2020 / 2
+level_2020	<- 0.716
+threshold	<- level_2020 / 2
 
 contrasts <- tribble(
 	~estimand,				~y1, 	~y0,	~role,

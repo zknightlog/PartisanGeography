@@ -23,13 +23,13 @@ baseline_vars <- c("base_poverty_rate", "base_log_median_income", "base_log_dens
 					"base_college_share", "base_grad_share", "base_pct_nh_white",
 					"base_pct_black", "base_pct_hispanic", "base_median_age")
 
-memo_level_2020  <- 0.716
-memo_change_2016 <- 0.430
+level_2020  <- 0.716
+change_2016 <- 0.430
 
 swings <- tribble(
 	~swing,	 		~y1,   ~y0, 	~role,
 	"2020 - 2000", 	2020L, 2000L, 	"frozen level L = beta(2020)",
-	"2020 - 2016", 	2020L, 2016L, 	"frozen change (memo stand-in)",
+	"2020 - 2016", 	2020L, 2016L, 	"frozen change)",
 	"2024 - 2020", 	2024L, 2020L, 	"test: Delta = beta(2024) - beta(2020)"
 )
 
@@ -168,9 +168,9 @@ results <- swings |>
 
 level_2020 <- results$estimate[results$swing == "2020 - 2000"]
 change_old <- results$estimate[results$swing == "2020 - 2016"]
-stopifnot(	"Frozen beta 20 match pred"  	= round(level_2020, 3) == memo_level_2020,
-			"Frozen 2016 change match pred" = round(change_old, 3) == memo_change_2016)
-threshold <- memo_level_2020 / 2
+stopifnot(	"Frozen beta 20 match pred"  	= round(level_2020, 3) == level_2020,
+			"Frozen 2016 change match pred" = round(change_old, 3) == change_2016)
+threshold <- level_2020 / 2
 
 r3 <- function(x) round(x, 3)
 
@@ -179,7 +179,7 @@ ci_text <- function(lo, hi) paste0("[", r3(lo), ", ", r3(hi), "]")
 log_qa("2. Frozen values (2000-2020 data)",
 		results |>
 			filter(swing != "2024 - 2020") |>
-			transmute(swing, role, estimate = r3(estimate), memo = c(memo_level_2020, memo_change_2016)))
+			transmute(swing, role, estimate = r3(estimate), change = c(level_2020, change_2016)))
 
 test <- filter(results, swing == "2024 - 2020")
 
@@ -188,7 +188,7 @@ log_qa(paste0("3. Prediction vs result: slope of the 2020 -> 2024 swing on expos
 					"Predicted if it lost half (threshold -L/2)",
 					"Predicted if it lost all (-L)",
 					"Estimated Delta"),
-			slope 		= r3(c(0, -threshold, -memo_level_2020, test$estimate)),
+			slope 		= r3(c(0, -threshold, -level_2020, test$estimate)),
             ci_state 	= c("", "", "", ci_text(test$ci_state_lo, test$ci_state_hi)),
             ci_wcr		= c("", "", "", ci_text(test$ci_wcr_lo, test$ci_wcr_hi))))
 

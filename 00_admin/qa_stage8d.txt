@@ -1,0 +1,21 @@
+Stage 8d QA log (robustness rows; listed in Pre-Spec Sections 7 and 10)
+Run: 2026-12-14 17:08
+fwildclusterboot 0.14.3 | fixest 0.14.0
+
+## 1. Vote sources against the fixed MIT returns
+# A tibble: 13 × 6
+   source         year correlation units_differ units_over_5 max_abs_diff
+   <chr>         <int>       <dbl>        <int>        <int>        <dbl>
+ 1 mit_raw        2000       1                1            1        1.95 
+ 2 mit_raw        2004       1.000           82           48       11.8  
+ 3 mit_raw        2008       1.000            1            1        4.20 
+ 4 mit_raw        2012       1.000           63           61        4.75 
+ 5 mit_raw        2016       1                1            1        1.25 
+ 6 mit_raw        2020       1                2            2        0.671
+ 7 mit_raw        2024       1                0            0        0    
+ 8 algara_amlani  2000       1               63            0        0.246
+ 9 algara_amlani  2004       1              242            0        0.469
+10 algara_amlani  2008       1               68            1        0.605
+11 algara_amlani  2012       1               47            0        0.402
+12 algara_amlani  2016       1.000          547           70        8.78 
+13 algara_amlani  2020       1.000          378           12        3.39 
