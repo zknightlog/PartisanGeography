@@ -1,5 +1,5 @@
 Stage 8a QA log (frozen-through-2020 test, Delta = beta(2024) - beta(2020))
-Run: 2026-12-12 20:59
+Run: 2026-12-14 23:19
 fwildclusterboot 0.14.3 | fixest 0.14.0
 
 ## 1. Cross-section
@@ -10,10 +10,10 @@ fwildclusterboot 0.14.3 | fixest 0.14.0
 
 ## 2. Frozen values (2000-2020 data)
 # A tibble: 2 × 4
-  swing       role                          estimate  memo
-  <chr>       <chr>                            <dbl> <dbl>
-1 2020 - 2000 frozen level L = beta(2020)      0.716 0.716
-2 2020 - 2016 frozen change (memo stand-in)    0.43  0.43 
+  swing       role                        estimate change
+  <chr>       <chr>                          <dbl>  <dbl>
+1 2020 - 2000 frozen level L = beta(2020)    0.716  0.716
+2 2020 - 2016 frozen change)                 0.43   0.43 
 
 ## 3. Prediction vs result: slope of the 2020 -> 2024 swing on exposure (points of R share per SD of exposure)
 # A tibble: 4 × 4

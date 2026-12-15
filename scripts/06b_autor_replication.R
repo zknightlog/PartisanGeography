@@ -1,3 +1,13 @@
+library(dplyr)
+library(tidyr)
+library(readr)
+library(stringr)
+library(tibble)
+library(haven)
+library(fixest)
+library(here)
+library(purrr)
+
 out_dir <- here("03_analysis")
 
 paths <- list(
@@ -127,7 +137,7 @@ run_table5 <- function(data) {
 		mutate(result = pmap(list(end_var, method, controls), \(e, m, cs) {
 		summarize_column(fit_column(data, e, m, cs), m)
 	})) |>
-	tidyr::unnest(result) |>
+	unnest(result) |>
 	select(-controls)
 }
 

@@ -1,0 +1,30 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+here() starts at C:/Data/PartisanGeography
+QA: 1. Autor et al. file: rows, duplicates, missing values
+QA: 1. Missing values by column
+QA: 1. Largest within_commuting-zone SD (0 = constant within CZ)
+QA: 2. Combined units: counties and commuting zones
+QA: 3. Sample units: 3084; with exposure: 3079
+QA: 3. Sample units without exposure
+QA: 3. Autor et al. counties not in the sample
+QA: 4. Scale used for z-scores
+QA: 4. Distribution, standardized
+QA: 5a. Autor 2000 votes vs. MIT 2000 total votes
+QA: 5a. Units where they differ by > 5%
+QA: 5a. Note
+QA: 5b. Single-county units with exposure: 3056; matched in part1: 3056
+QA: 5b. Match to Part 1 panel (single counties only)
+QA: 5b. Note
+QA: 5c. Instrument relevance (diagnostic; Stage 8 runs the actual first stage)
+QA: 5d. Clustering: states vs commuting zones
+Saved exposure_unit (3084 rows) to C:/Data/PartisanGeography/02_intermediate

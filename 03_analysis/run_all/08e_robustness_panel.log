@@ -1,0 +1,59 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+
+Please cite as: 
+
+ Fischer & Roodman. (2021). fwildclusterboot: Fast Wild Cluster.
+ Bootstrap Inference for Linear Regression Models.
+ Available from https://cran.r-project.org/package=fwildclusterboot/.
+here() starts at C:/Data/PartisanGeography
+QA: 1. Panel (Part 1 controls; complete unit-years)
+Row 3 to 2024: Delta: 2024 - 2020
+Too guarantee reproducibility, don't forget to set a global random seed
+**both** via `set.seed()` and `dqrng::dqset.seed()`.
+This message is displayed once every 8 hours.
+Row 3 to 2024: beta(2024)
+Row 3 to 2024: beta(2020)
+Row 3 to 2024: 2020 - 2016
+Row 3 to 2020: beta(2020)
+Row 3 to 2020: 2020 - 2016
+Row 8a to 2024: post (2008 on)
+Row 8a to 2020: post (2008 on)
+Row 8b to 2024: post (2012 on)
+Row 8b to 2020: post (2012 on)
+Row 8c to 2024: post (2008 on)
+Row 8c to 2020: post (2008 on)
+Row 8d to 2024: post (2012 on)
+Row 8d to 2020: post (2012 on)
+Row check_06c to 2020: post (2012 on)
+Row check_primary to 2024: Delta: 2024 - 2020
+Row check_primary to 2024: beta(2024)
+Row check_primary to 2024: beta(2020)
+Row check_primary to 2024: 2020 - 2016
+Warning message:
+Please note that the seeding behavior for random number generation for
+`boottest()` has changed with `fwildclusterboot` version 0.13.
+
+It will no longer be possible to exactly reproduce results produced by versions
+lower than 0.13.
+
+If your prior results were produced under sufficiently many bootstrap
+iterations, none of your conclusions will change. For more details about this
+change, please read the notes in
+[news.md](https://cran.r-project.org/web/packages/fwildclusterboot/news/news.html).
+This warning is displayed once per session. 
+QA: 2. Checks
+QA: 3. Samples and first stage (diag is each exposure on its own instrument, offdiag is the largest cross term)
+QA: 4. Row 3: Part 1's time-varying controls (points of R share per SD of exposure; WCR Webb, B = 9999). Bucket: threshold L/2 = 0.358; does not replace primary bucket.
+QA: 5. Row 8: pooled post-period coefficient (exposure x post), 2000-2020 and 2000-2024. 8a and 8b are the Part 1 controls; 8c and 8d are 2000 baseline controls x year
+QA: 6. Note
+Saved robustness_panel.csv to C:/Data/PartisanGeography/03_analysis

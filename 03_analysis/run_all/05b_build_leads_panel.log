@@ -1,0 +1,21 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+here() starts at C:/Data/PartisanGeography
+QA: 1. 1990s codes recoded to Part 2 units
+QA: 2. Algara and Amlani units per year, and units not in the Part 2 panel
+QA: 3. Part 2 units with no 1992 or 1996 votes
+QA: 4. 2000 Republican share: Algara and Amlani vs the fixed MIT panel
+QA: 5. Census division vs Autor et al. reg_* dummies (single matches by FIPS)
+QA: 6. Rows, units and complete rows by year
+QA: 7. Event-study columns: each expo_xYYYY equals z_exposure in its own year only
+QA: 8. Columns
+Saved panel_leads (27756 rows) to C:/Data/PartisanGeography/03_analysis

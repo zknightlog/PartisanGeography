@@ -1,0 +1,26 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+here() starts at C:/Data/PartisanGeography
+QA: 1. Input sizes
+QA: 1. Units missing from a file (all should be 0)
+QA: 1. State code disagreements, covariates vs exposure (should be 0)
+QA: 2. panel_main: 21588 rows = 3084 units x 7 elections; 67 columns
+QA: 2. panel_part1: 18504 rows = 3084 units x 6 elections; 
+QA: 3a. Coverage by year, panel_main
+QA: 3b. Incomplete unit-years, panel_main
+QA: 3c. Interaction columns (TRUE expected)
+QA: 3d. Units where a time-invariant column varies (0 expected)
+QA: 3e. Conecticut carried rows
+QA: 3f. Sample size against Part 1 Model 3
+QA: 3f. Note
+QA: 4. Dictionary vs panel columns (empty expected)
+Saved panel_main (21588 rows) and panel_part1 (18504 rows) to C:/Data/PartisanGeography/03_analysis

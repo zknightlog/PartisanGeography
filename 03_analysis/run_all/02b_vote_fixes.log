@@ -1,0 +1,28 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+here() starts at C:/Data/PartisanGeography
+QA: 1. FEC certified totals parsed (states + DC per year)
+QA: 2. Unit table rebuilt from unchanged county rows equals Stage 2 output
+QA: 3. County-years with |MIT - Algara and Amlani| > 0.5 pts in Republican share
+QA: 4. State-years with a flagged county: state D+R gap to FEC, and the winner
+QA: 5a. Changed county-years by type and year
+QA: 5b. Adjudicated county-years
+QA: 5c. New York fix: Republican share change across 62 counties
+QA: 5d. Counties added from Algara and Amlani (missing from MIT)
+QA: 5e. Fusion fix leaves no negative OTHER
+QA: 6a. Changed state-years: MIT gap to FEC before and after
+QA: 6b. Flagged county-years left
+QA: 6c. 2000 values: MIT and Algara and Amlani after the fixes
+QA: 6d. National Republican two-party share, before and after
+QA: 6e. Analysis units whose r_share changed, by year
+QA: 7. 2024 MIT state totals against FEC (states more than 0.5% off on D or R)
+Saved fixed returns, vote_fixes.csv (150 rows) and fec_state_totals.csv to C:/Data/PartisanGeography/03_analysis

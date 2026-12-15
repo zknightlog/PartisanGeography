@@ -1,3 +1,9 @@
+library(dplyr)
+library(tidyr)
+library(readr)
+library(purrr)
+library(tibble)
+library(here)
 library(fixest)
 
 out_dir <- here("03_analysis")

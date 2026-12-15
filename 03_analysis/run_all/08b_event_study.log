@@ -1,0 +1,48 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+
+Please cite as: 
+
+ Fischer & Roodman. (2021). fwildclusterboot: Fast Wild Cluster.
+ Bootstrap Inference for Linear Regression Models.
+ Available from https://cran.r-project.org/package=fwildclusterboot/.
+here() starts at C:/Data/PartisanGeography
+QA: 1. Samples
+Too guarantee reproducibility, don't forget to set a global random seed
+**both** via `set.seed()` and `dqrng::dqset.seed()`.
+This message is displayed once every 8 hours.
+Warning message:
+There was 1 warning in `mutate()`.
+ℹ In argument: `est = pmap(...)`.
+Caused by warning:
+! Please note that the seeding behavior for random number generation for
+  `boottest()` has changed with `fwildclusterboot` version 0.13.
+
+It will no longer be possible to exactly reproduce results produced by versions
+  lower than 0.13.
+
+If your prior results were produced under sufficiently many bootstrap
+  iterations, none of your conclusions will change. For more details about this
+  change, please read the notes in
+  [news.md](https://cran.r-project.org/web/packages/fwildclusterboot/news/news.html).
+This warning is displayed once per session. 
+QA: 2a. Check: cross-section IV = panel
+QA: 2b. Check: Delta + WCR = 08a
+QA: 2c. Check: panel coefficients 1992-2020 = 07b (SEs can move slightly in the small N sample)
+QA: 2d. Check: WCR p & interval for beta(2020) & leads = 07b
+QA: 3. Event study, 1992-2024 (base 2000; R share per SD of exposure; WCR: Webb, B = 9999, seed 20261204)
+QA: 4. Primary model. Bucket for Delta (threshold L/2 = 0.358)
+QA: 4b. Joint analytic state-clustered Wald test of 1992 and 1996 leads
+QA: 4c. First-stage F, cross-section (weighted exposure on instrument, controls, division dummies)
+QA: 5. Interpretation row: primary vs no education or Hispanic slopes
+QA: 5b. Difference of the two Deltas
+Saved 08b outputs to C:/Data/PartisanGeography/03_analysis

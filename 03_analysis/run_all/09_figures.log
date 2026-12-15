@@ -1,0 +1,24 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+Linking to GEOS 3.14.1, GDAL 3.12.1, PROJ 9.7.1; sf_use_s2() is TRUE
+To enable caching of data, set `options(tigris_use_cache = TRUE)`
+in your R script or .Rprofile.
+here() starts at C:/Data/PartisanGeography
+Counties shaded No data: 1
+Saved exposure_map.png and exposure_map_data.csv
+Saved education_trends.png and education_trends_data.csv
+Saved replication_bridge.png and replication_bridge_data.csv
+Saved event_study.png and event_study_data.csv
+Saved swing_bins.png and swing_bins_data.csv
+Saved robustness_delta.png and robustness_delta_data.csv
+Saved design_b.png and design_b_data.csv
+Saved figures to C:/Data/PartisanGeography/03_analysis/figures

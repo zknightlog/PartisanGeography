@@ -1,0 +1,16 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+here() starts at C:/Data/PartisanGeography
+QA: 1. Autor et al. county file
+QA: 2. Table 5: replication vs Autor et al.'s log
+QA: 3. All targets matched
+Saved autor_table5_replication.csv to C:/Data/PartisanGeography/03_analysis

@@ -1,0 +1,21 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+here() starts at C:/Data/PartisanGeography
+QA: 1. Counties
+QA: 1b. MIT vs Autor et al. R share
+QA: 1c. Counties where MIT and Autor et al. differ by > 0.1 points
+QA: 2a. Check: Autor et al. votes, 2000-2016, equal to 06b test
+QA: 2b. Check: 2016 to 2024 coeffs = (2000 to 2024) - (2000 to 2016)
+QA: 3. Design B (points of R share per $1,000 of exposure per worker; CZ clustered, 722 commuting zones; kp_f)
+QA: 3b. Tariff coefficients in the tariff column (points of R share per $1,000 per person aged 15-64)
+QA: 4. Note
+Saved design_b.csv to C:/Data/PartisanGeography/03_analysis

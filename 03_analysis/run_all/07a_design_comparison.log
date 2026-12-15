@@ -1,0 +1,23 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+here() starts at C:/Data/PartisanGeography
+QA: 1. Estimation samples (complete rows, year <= 2020)
+NOTE: 0/6 fixed-effect singletons were removed (6 observations).
+NOTE: 0/6 fixed-effect singletons were removed (6 observations).
+NOTE: 0/8 fixed-effect singletons were removed (8 observations).
+NOTE: 0/8 fixed-effect singletons were removed (8 observations).
+NOTE: 0/6 fixed-effect singletons were removed (6 observations).
+NOTE: 0/6 fixed-effect singletons were removed (6 observations).
+QA: 2. Pre-period: 1992 and 1996 leads
+QA: 3. Event-study coefficients 2008-2020 (points of R share per SD of exposure)
+QA: 4. Power: SE of b(2020) - b(2016) and minimum detectable effects (80% power, 5% two-sided)
+Saved design comparison tables to C:/Data/PartisanGeography/03_analysis

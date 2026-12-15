@@ -1,0 +1,42 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+
+Please cite as: 
+
+ Fischer & Roodman. (2021). fwildclusterboot: Fast Wild Cluster.
+ Bootstrap Inference for Linear Regression Models.
+ Available from https://cran.r-project.org/package=fwildclusterboot/.
+here() starts at C:/Data/PartisanGeography
+QA: 1. Cross-section
+Too guarantee reproducibility, don't forget to set a global random seed
+**both** via `set.seed()` and `dqrng::dqset.seed()`.
+This message is displayed once every 8 hours.
+Warning message:
+Please note that the seeding behavior for random number generation for
+`boottest()` has changed with `fwildclusterboot` version 0.13.
+
+It will no longer be possible to exactly reproduce results produced by versions
+lower than 0.13.
+
+If your prior results were produced under sufficiently many bootstrap
+iterations, none of your conclusions will change. For more details about this
+change, please read the notes in
+[news.md](https://cran.r-project.org/web/packages/fwildclusterboot/news/news.html).
+This warning is displayed once per session. 
+QA: 2. Frozen values (2000-2020 data)
+QA: 3. Prediction vs result: slope of the 2020 -> 2024 swing on exposure (points of R share per SD of exposure)
+QA: 3b. Inference for every swing (state-clustered and WCR, B = 9999, seed 20261204)
+QA: 4. Section 4 bucket (WCR interval; threshold L/2 = 0.358). 
+QA: 5. Descriptive ladder, 2020 -> 2024 swing (state-clustered SEs)
+QA: 6. Vote-weighted mean residual swing by exposure decile
+QA: 7. Note
+Saved 08a outputs to C:/Data/PartisanGeography/03_analysis

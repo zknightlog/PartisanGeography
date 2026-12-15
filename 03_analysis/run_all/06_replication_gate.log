@@ -1,0 +1,22 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+here() starts at C:/Data/PartisanGeography
+QA: 1a. Part I targets vs fixest refit (match = within half a unit of the last printed digit)
+QA: 1a. All targets matched: TRUE
+QA: 1b. Model 3 with Republican share (100 - Democratic share) as outcome
+QA: 2. B1: Part 1 sample rows with no MIT match (dropped): 0
+QA: 2. Bridge, 2000-2020, trade by post-2012 (IV), exposure in $1,000 per worker
+QA: 2. Note
+QA: 3. Sample reconciliation: units by status
+QA: 3. Units not in both samples
+QA: 3. Part 1 only and unexplained units (listed in full)
+Saved Stage 6 tables to C:/Data/PartisanGeography/03_analysis

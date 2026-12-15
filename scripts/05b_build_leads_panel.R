@@ -1,3 +1,10 @@
+library(dplyr)
+library(tidyr)
+library(readr)
+library(haven)
+library(tibble)
+library(here)
+
 out_dir <- here("03_analysis")
 
 paths <- list(

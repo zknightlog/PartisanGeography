@@ -1,0 +1,15 @@
+row,spec,estimate,ci_wcr_lo,ci_wcr_hi,bucket,label
+0,Primary,-0.21910007949959623,-0.597807395363059,0.27620907957463514,Inconclusive,0. Primary
+1,Unweighted,0.00926152713428199,-0.16964155398282452,0.18631751660581952,Held,1. Unweighted
+2a,Year FE only (no division x year),0.06044618873141871,-0.3835492002471515,0.6267654793900795,Inconclusive,2a. Year FE only (no division × year)
+2b,State x year FE,-0.03623712110868848,-0.4855982300233197,0.44057706990924433,Inconclusive,2b. State × year FE
+3,"Part 1 controls, event study",-0.3983707120744894,-1.015806642561903,0.15438771301527515,Inconclusive,"3. Part 1 controls, event study"
+4a,Commuting-zone clusters,-0.21910007949959623,-0.4365582878522407,0.01807472106852029,Inconclusive,4a. Commuting-zone clusters
+5,Drop Connecticut,-0.23030675155537156,-0.6094501995778434,0.27176234198438454,Inconclusive,5. Drop Connecticut
+6a,Raw MIT votes (no 02b fixes),-0.21520061369361929,-0.5903273732161587,0.2766916489838688,Inconclusive,6a. Raw MIT votes (no 02b fixes)
+7a,Majority non-Hispanic white in 2000,-0.2211764566066604,-0.585925865664729,0.1652541435001206,Inconclusive,7a. Majority non-Hispanic white in 2000
+7b,Majority-minority in 2000,-0.1876516543980683,-2.180414513492563,2.471207182556236,Inconclusive,7b. Majority-minority in 2000
+9,Graduate share dropped,-0.21837506867146153,-0.5924266532721626,0.2721305988886416,Inconclusive,9. Graduate share dropped
+10a,Primary on the tariff sample,-0.22531355283721968,-0.6053633800681095,0.27545830356247475,Inconclusive,10a. Primary on the tariff sample
+10b,+ US and retaliatory tariffs x year,-0.1930802673556069,-0.5509065277730674,0.28362679818130154,Inconclusive,10b. + US and retaliatory tariffs × year
+10c,+ tariffs and 2018 MFP x year,-0.1921527330550606,-0.551476289491482,0.28579294478333545,Inconclusive,10c. + tariffs and 2018 MFP × year

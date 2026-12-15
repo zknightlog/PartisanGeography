@@ -1,0 +1,31 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+here() starts at C:/Data/PartisanGeography
+QA: Raw file
+QA: 1. Rows with no county FIPS (dropped)
+QA: 2. FIPS recodes applied
+QA: 4. Ballot-mode rule by year
+QA: 4b. County-party-years with both TOTAL and mode rows
+QA: 4c. Cases where TOTAL is less than the sum of modes
+QA: 5. County-party-mode cells with more than one line (summed)
+QA: 9a. Units per year
+QA: 9b. Units not present in all elections
+QA: 9c. Units with missing or impossible shares, or zero D or R votes
+QA: 9d. Candidate votes vs MIT totalvotes
+QA: 9e. National two-party totals (all units incl. Alaska)
+QA: 9e. Reference
+QA: 9f. National Republican two-party share and change, analysis sample
+QA: 10a. MIT vs Algara & Amlani: coverage, 2000-2020 (excl. Alaska)
+QA: 10b. FIPS in only one source
+QA: 10c. Agreement by year
+QA: 10d. Largest share differences
+Saved: returns_county_year (22070 rows), returns_unit_year (21874 rows) to C:/Data/PartisanGeography/02_intermediate

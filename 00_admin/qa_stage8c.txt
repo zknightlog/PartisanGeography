@@ -1,5 +1,5 @@
 Stage 8c QA log (Design B: Autor et al. long difference, 2000-2024)
-Run: 2026-12-14 14:02
+Run: 2026-12-14 23:19
 fixest 0.14.0
 
 ## 1. Counties

@@ -1,0 +1,19 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+here() starts at C:/Data/PartisanGeography
+QA: 1. BBC county file (empty fips and Alaska dropped)
+QA: 2. Check against BBC (2024) Table 1 Panel C (means by 2016 Republican presidential share bin)
+QA: 3. Coverage of the 3,079 sample units
+QA: 3b. Sample units without a tariff measure
+QA: 4. Unit-level summary ($1,000 per person aged 15-64; unweighted over sample units)
+QA: 5. Correlation with China-shock exposure and 2000 manufacturing share (sample units)
+Saved tariff_unit (3079 rows) to C:/Data/PartisanGeography/03_analysis

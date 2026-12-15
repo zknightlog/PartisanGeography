@@ -1,0 +1,22 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+here() starts at C:/Data/PartisanGeography
+QA: Analysis units (in sample)
+QA: 1. SAIPE county rows by year
+QA: 5. Missing values by year, main mapping
+QA: 5. Units with any missing core covariate, main mapping
+QA: 5. Missing values by year, Part I mapping
+QA: 5. Units with any missing core covariate, Part I mapping
+QA: 6. Means by year (main mapping)
+QA: 6. Connecticut 2024 rows (carried forward)
+QA: 7. Rebuild vs Part I panel (18341 matched county-years; Virginia combinations and Maui excluded)
+Saved covariates_main (21588 rows) and covariates_partI (18504 rows) to C:/Data/PartisanGeography/02_intermediate

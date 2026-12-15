@@ -1,0 +1,106 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+
+Please cite as: 
+
+ Fischer & Roodman. (2021). fwildclusterboot: Fast Wild Cluster.
+ Bootstrap Inference for Linear Regression Models.
+ Available from https://cran.r-project.org/package=fwildclusterboot/.
+here() starts at C:/Data/PartisanGeography
+QA: 1. Vote sources against the fixed MIT returns
+Row 0: Delta: 2024 - 2020
+Too guarantee reproducibility, don't forget to set a global random seed
+**both** via `set.seed()` and `dqrng::dqset.seed()`.
+This message is displayed once every 8 hours.
+Row 0: beta(2024)
+Row 0: beta(2020)
+Row 0: 2020 - 2016
+Row 1: Delta: 2024 - 2020
+Row 1: beta(2024)
+Row 1: beta(2020)
+Row 1: 2020 - 2016
+Row 2a: Delta: 2024 - 2020
+Row 2a: beta(2024)
+Row 2a: beta(2020)
+Row 2a: 2020 - 2016
+Row 2b: Delta: 2024 - 2020
+NOTE: 1 fixed-effect singleton was removed (1 observation).
+Row 2b: beta(2024)
+NOTE: 1 fixed-effect singleton was removed (1 observation).
+Row 2b: beta(2020)
+NOTE: 1 fixed-effect singleton was removed (1 observation).
+Row 2b: 2020 - 2016
+NOTE: 1 fixed-effect singleton was removed (1 observation).
+Row 4a: Delta: 2024 - 2020
+Row 4a: beta(2024)
+Row 4a: beta(2020)
+Row 4a: 2020 - 2016
+Row 4b: Delta: 2024 - 2020
+Row 4b: beta(2024)
+Row 4b: beta(2020)
+Row 4b: 2020 - 2016
+Row 5: Delta: 2024 - 2020
+Row 5: beta(2024)
+Row 5: beta(2020)
+Row 5: 2020 - 2016
+Row 6a: Delta: 2024 - 2020
+Row 6a: beta(2024)
+Row 6a: beta(2020)
+Row 6a: 2020 - 2016
+Row 6b: beta(2020)
+Row 6b: 2020 - 2016
+Row 7a: Delta: 2024 - 2020
+Row 7a: beta(2024)
+Row 7a: beta(2020)
+Row 7a: 2020 - 2016
+Row 7b: Delta: 2024 - 2020
+Row 7b: beta(2024)
+Row 7b: beta(2020)
+Row 7b: 2020 - 2016
+Row 9: Delta: 2024 - 2020
+Row 9: beta(2024)
+Row 9: beta(2020)
+Row 9: 2020 - 2016
+Row 10a: Delta: 2024 - 2020
+Row 10a: beta(2024)
+Row 10a: beta(2020)
+Row 10a: 2020 - 2016
+Row 10b: Delta: 2024 - 2020
+Row 10b: beta(2024)
+Row 10b: beta(2020)
+Row 10b: 2020 - 2016
+Row 10c: Delta: 2024 - 2020
+Row 10c: beta(2024)
+Row 10c: beta(2020)
+Row 10c: 2020 - 2016
+Warning message:
+Please note that the seeding behavior for random number generation for
+`boottest()` has changed with `fwildclusterboot` version 0.13.
+
+It will no longer be possible to exactly reproduce results produced by versions
+lower than 0.13.
+
+If your prior results were produced under sufficiently many bootstrap
+iterations, none of your conclusions will change. For more details about this
+change, please read the notes in
+[news.md](https://cran.r-project.org/web/packages/fwildclusterboot/news/news.html).
+This warning is displayed once per session. 
+QA: 2. Checks
+QA: 3. Samples by row
+QA: 4. Delta = beta(2024) - beta(2020) by row (points of R share per SD of exposure). Bucket: WCR interval, threshold L/2 = 0.358 for every row; these don't replace primary bucket.
+QA: 5. beta(2024) by row
+QA: 6. beta(2020) by row
+QA: 7. 2020 - 2016 change by row
+QA: 8. Row 10: tariff coefficients (per SD of each measure; state-clustered SEs)
+QA: 9. Row 10: bucket under the tariff model next to the primary bucket
+QA: 10. Note
+Saved robustness.csv to C:/Data/PartisanGeography/03_analysis

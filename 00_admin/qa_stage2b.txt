@@ -1,5 +1,5 @@
 Stage 2b QA log (vote fixes)
-Run: 2026-12-12 20:37
+Run: 2026-12-14 23:18
 
 ## 1. FEC certified totals parsed (states + DC per year)
 # A tibble: 6 × 2
