@@ -29,7 +29,7 @@ change_2016 <- 0.430
 swings <- tribble(
 	~swing,	 		~y1,   ~y0, 	~role,
 	"2020 - 2000", 	2020L, 2000L, 	"frozen level L = beta(2020)",
-	"2020 - 2016", 	2020L, 2016L, 	"frozen change)",
+	"2020 - 2016", 	2020L, 2016L, 	"frozen change",
 	"2024 - 2020", 	2024L, 2020L, 	"test: Delta = beta(2024) - beta(2020)"
 )
 

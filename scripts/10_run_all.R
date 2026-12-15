@@ -18,7 +18,7 @@ rscript <- file.path(R.home("bin"), "Rscript")
 pipeline <- tribble(
 	~stage, ~script, 						~does,
 	"2", 	"02_clean_returns.R", 			"Clean MIT returns, unit crosswalk",
-	"03", 	"03_build_covariates.R", 		"Covariates (NHGIS, SAIPE, BEA)",
+	"3", 	"03_build_covariates.R", 		"Covariates (NHGIS, SAIPE, BEA)",
 	"2b", 	"02b_vote_fixes.R", 			"Vote fixes (NY fusion, FEC adjudication)",
 	"4", 	"04_build_exposure.R", 			"China trade exposure by unit",
 	"4b", 	"04b_build_tariff_exposure.R", 	"Tariff exposure by unit",
