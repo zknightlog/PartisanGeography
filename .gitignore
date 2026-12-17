@@ -1,6 +1,9 @@
 00_admin/archive
 01_raw/*/*
 !01_raw/*/README.md
+!01_raw/part1/Code/
+01_raw/part1/Code/*
+!01_raw/part1/Code/panel_final.rds
 .RData
 .Rhistory
 .Rproj.user/

@@ -203,7 +203,18 @@ scripts/          R scripts
 
 ## Reproduction
 
-TODO
+- R 4.5.3+
+- **Packages**: `dplyr`, `tidyr`, `tibble`, `purrr`, `stringr`, `readr`, `readxl`, `haven`, `here`, `fixest`, `fwildclusterboot`, `dqrng`. The figures also need `ggplot2`, `ggrepel`, `ggtext`, `scales`, `ragg`, `sf`, and `tigris`.
+- `fwildclusterboot` 0.14.3. CRAN removed this package in 2024, the install command requires `install.packages("fwildclusterboot", repos = "https://s3alfisc.r-universe.dev")`.
+- Times new Roman is used for the fonts (I doubt this isn't pre-installed on your computer).
+
+`00_admin/qa_stage10.txt` lists the exact package versions of the scripts.
+
+- **Procedure**:
+	1. Clone this repo
+	2. Open `PartisanGeography.Rproj`, the `here` package will find the project root.
+	3. Download the raw sources into their proper folder (Most data sources don't allow redistribution so you will have to download them yourself). The `README.md` in each `01_raw/*` folder gives the file version and download date.
+	4. 
 
 ## Data sources
 
