@@ -211,10 +211,17 @@ scripts/          R scripts
 `00_admin/qa_stage10.txt` lists the exact package versions of the scripts.
 
 - **Procedure**:
+
 	1. Clone this repo
 	2. Open `PartisanGeography.Rproj`, the `here` package will find the project root.
 	3. Download the raw sources into their proper folder (Most data sources don't allow redistribution so you will have to download them yourself). The `README.md` in each `01_raw/*` folder gives the file version and download date.
-	4. 
+	4. Put Part I's final panel in `01_raw/part1/Code/panel_final.rds`.
+	5. Run `scripts/10_run_all.R`.
+	6. Read `00_admin/qa_stage10.txt` and make sure that all 19 scripts ran and that the outputs match.
+
+	The full run took me about 2 minutes. Each script writes a log to `03_analysis/run_all`.
+
+- **Seeding**. Each bootstrap uses 9,999 replications and the seed 20261204. The scripts set the seed with both `set.seed()` and `dqrng::dqset.seed()`.
 
 ## Data sources
 
