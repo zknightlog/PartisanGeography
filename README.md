@@ -39,6 +39,8 @@ The years 1992 and 1996 are placebo years. They come before the trade shock, so 
 
 ### Cautions
 
+- The intervals for β(2020) and β(2024) both have zero. The model without education and Hispanic-share slopes gives a larger β(2024) of 1.62 (bootstrap *p* = 0.075). The slopes give an explanation for much of the level of the trade gradient, but do not say much about the change. Δ is -0.219 with the slopes and -0.154 without them. The gap between the two models grew from 2004 to 2016.
+
 ## Background
 
 ## Key terms
