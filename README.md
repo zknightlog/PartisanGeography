@@ -6,7 +6,7 @@ In the 2000s, Chinese import competition hit the industries of some US counties 
 
 I wrote the model, the test, the limits, and how to interpret the result before I ran any estimate with 2024 votes. I committed them to this repository on December 4, 2026 (commit `123182b`). A tariff addendum followed on December 7, 2026 (commit `30ba5c3`), also before any 2024 estimate. The full pre-specification is in [prespec.md](prespec.md).
 
-## Result
+## Results:
 
 **Inconclusive**. The 2024 data does not show that the trade gradient held. The data also does not show that it weakened either. A fixed threshold was established in the pre-specification, which give this reading.
 
@@ -18,7 +18,7 @@ I wrote the model, the test, the limits, and how to interpret the result before 
 
 Unit: percentage points of Republican two-party vote share per standard deviation (SD) of trade exposure. This is sampled over 3,079 county units grouped into 49 state clusters.
 
-### what the result shows 
+### What the results show:
 
 - **The estimate fell, but the data cannot confirm the fall**. The trade gradient fell from 0.72 in 2020 to 0.50 in 2024, a drop of about 30%. The interval for the change goes from -0.60 to +0.28.
 - **The interval**. It includes zero, which means no change. It also includes values below -0.358, which means a loss of more than half of the 2020 trade gradient. The fixed threshold considers this Inconclusive.
@@ -28,7 +28,7 @@ Unit: percentage points of Republican two-party vote share per standard deviatio
 
 ![Event study of the trade gradient, 1992–2024](03_analysis/figures/event_study.png)
 
-### Trade gradient by election (primary model)
+### Trade gradient by election (primary model):
 
 | Election | 1992 | 1996 | 2000 | 2004 | 2008 | 2012 | 2016 | 2020 | 2024 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -37,14 +37,14 @@ Unit: percentage points of Republican two-party vote share per standard deviatio
 
 The years 1992 and 1996 are placebo years. They come before the trade shock, so their true values should be near zero.
 
-### Cautions
+### Cautions:
 
 - The intervals for β(2020) and β(2024) both have zero. The model without education and Hispanic-share slopes gives a larger β(2024) of 1.62 (bootstrap *p* = 0.075). The slopes give an explanation for much of the level of the trade gradient, but do not say much about the change. Δ is -0.219 with the slopes and -0.154 without them. The gap between the two models grew from 2004 to 2016.
 - The 1992 coefficient is -0.55 (bootstrap *p* = 0.19). The joint test of the two placebo years has a value ocer zero (*p* = 0.23). The negative sign here suggests that exposed counties already moved toward Republicans from 1992 to 2000, even before the trade shock.
 - County data cannot separate lasting realignment fro an effect that is specific to Trump. The one comparison without trump, 2008-2012, shows almost no change (-0.067).
 - With 722 commuting zone clusters, the interval for the change is [-0.437, 0.018]. The estimate (-0.219) is still above the -0.358 threshold, so it remains inconclusive.
 
-## Background
+## Background:
 
 **Part I**. *Density and Division* (1992–2020) studied county-level partisan geography. It asked how race, age, education, density, manufacturing decline, income, poverty, and unemployment affect where Democratic and Republican voters live. One of its results was the trade gradient after 2012.
 
@@ -56,7 +56,7 @@ This project keeps the trade result from Part I. It tests that result on an elec
 ![Trade exposure by county](03_analysis/figures/exposure_map.png)
 
 
-## Key terms
+## Key terms:
 
 - **County units**. Each row of the data is one county (or small group of counties) in one presidential election. Nothing here says or has the ability to say anything about individual voters. County data can show where votes moved from and to, but not why voters changed their mind.
 - **Trade Exposure**. For each county, a measure from Autor, Dorn, Hanson, and Majlesi (2020) measuring how much its local industries competed with Chinese imports between 2000 and 2008. A county effected by import, like one that contains lots of factories, scores very high. A college town may not score very high. I standardize it so that "1 SD" means one typical sized step up in exposure.
@@ -72,7 +72,7 @@ This project keeps the trade result from Part I. It tests that result on an elec
 - **State clustering and the wild cluster bootstrap**. Counties in the same state are not independent, so errors are grouped by state (49 groups: 48 states plus DC). With only 49 groups, the usual formulas would be far too optimistic. A wild cluster bootstrap re-runs the analysis 9,999 times with randomly flipped state-level noise to get more accurate intervals. This is the main inference method, and the standard analytical formulas are reported next to it.
 - **Minimum detectable effect (MDE)**. The smalledst true effect of this study would catch about 80% of the time. It is used to tell whether a null result means "nothing happened" or just "this data is inconclusive."
 
-## Fixed results and power analysis
+## Fixed results and power analysis:
 
 Before beginning analysis of the 2024 data, I set some parameters for the reading and interpretation of the outcome. The paramaters use the 95% bootstrap interval for Δ and a threshold of -0.358. The threshold is the negative of half of β(2020)
 
@@ -99,7 +99,7 @@ Held requires an estimate of Δ above about +0.12. Weakened needs an estimate be
 
 The details are in [prespec.md](prespec.md), Sections 4 and 5.
 
-## Robustness
+## Robustness:
 
 The pre-specification lists ten robustness rows (Section 7 and the Section 10 addendum). The threshold of -0.358 remains in every row, so each result is comparable with the primary model.
 
@@ -137,7 +137,7 @@ Row 8 does not appear in this table. It uses the form of Part I: one coefficient
 
 ![Change from 2020 to 2024 in each robustness row](03_analysis/figures/robustness_delta.png)
 
-## Design B: long differences
+## Design B: long differences:
 
 Design B extends Table 5 of Autor et al. (2020) to 2024. The outcome is the change in Republican two-party vote share from 2000 to a later election. The sample has 3,107 counties with commuting-zone clusters. The scale is percentage points for each $1,000 of import exposure per worker. Thus the numbers do not compare directly with the primary model. This makes Design B more of a secondary view.
 
@@ -151,7 +151,7 @@ Design B extends Table 5 of Autor et al. (2020) to 2024. The outcome is the chan
 
 Column 6 adds the full controls of Autor et al. (industry, 1992 and 1996 votes, division dummies, and demographics). The check now reproduces their published estimate of 1.708. In this column the change from 2016 to 2024 is positive (+0.77). The primary model also gives a positive change for this period (β(2024)(0.497) − β(2016)(0.285) = +0.21). The negative Δ of the fixed threshold test covers only 2020 to 2024.
 
-## Expectations
+## Expectations:
 
 All based on the 95% bootstrap interval for Δ. The threshold is `-0.358`, which is half of β(2020) (`0.716`).
 - **Weakened**: the whole interval is below zero and Δ is at least 0.358 points below zero (i.e. the pattern shrank by at least half).
@@ -161,7 +161,7 @@ An earlier fourth outcome, "Absorbed" (the pattern is explained away by educatio
 
 With 49 state clusters, the study can reliably detect a change of about 0.68 points per SD, and a level of about 1.77 points per SD. If the pattern held exactly (Δ = 0), the most likely outcome is "Inconclusive" (roughly 66% likely). The strict threshold was chosen because a looser one would produce "Held" more often but would also mislabel a halving as "Held" about 30% of the time. Details follow in the pre-spec.
 
-## Repository layout
+## Repository layout:
 
 ```
 README.md         this file
@@ -173,7 +173,7 @@ prespec.md        the pre-specification, committed before 2024 estimates
 scripts/          R scripts
 ```
 
-### Scripts
+### Scripts:
 
 `10_run_all.R` runs the scripts in this order. This project was split into 10 stages and there is no `01_` script as stage 1 was downloadin the raw data.
 
@@ -201,7 +201,7 @@ scripts/          R scripts
 | `09_figures.R` | Produces figures based on the data. |
 | `10_run_all.R` | Runs the 19 scripts and compares checksums of the outputs before and after the run. |
 
-## Reproduction
+## Reproduction:
 
 - R 4.5.3+
 - **Packages**: `dplyr`, `tidyr`, `tibble`, `purrr`, `stringr`, `readr`, `readxl`, `haven`, `here`, `fixest`, `fwildclusterboot`, `dqrng`. The figures also need `ggplot2`, `ggrepel`, `ggtext`, `scales`, `ragg`, `sf`, and `tigris`.
@@ -223,7 +223,7 @@ scripts/          R scripts
 
 - **Seeding**. Each bootstrap uses 9,999 replications and the seed 20261204. The scripts set the seed with both `set.seed()` and `dqrng::dqset.seed()`.
 
-## Data sources
+## Data sources:
 
 - **Votes**: MIT Election Data and Science Lab, County Presidential Election Returns 2000–2024. Algara and Amlani (2021) for 1992 and 1996, and as a cross-check. FEC certified results to settle differences between the two sources.
 - **Trade exposure and instrument**: Autor, Dorn, Hanson, and Majlesi (2020), replication data.
@@ -233,7 +233,7 @@ scripts/          R scripts
 
 The full citations are in the write-up. TODO
 
-## Limitations
+## Limitations:
 
 - **Trump on three ballots**. See Caution 3.
 - **Small-N clusters**. With 49 state clusters, the test can find a change of 0.68 points for each SD. The estimated change (−0.22) is about one third of that size.
