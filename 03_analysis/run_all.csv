@@ -1,20 +1,20 @@
 stage,script,does,status,minutes
-2,02_clean_returns.R,"Clean MIT returns, unit crosswalk",0,0.12
-3,03_build_covariates.R,"Covariates (NHGIS, SAIPE, BEA)",0,0.24
-2b,02b_vote_fixes.R,"Vote fixes (NY fusion, FEC adjudication)",0,0.13
-4,04_build_exposure.R,China trade exposure by unit,0,0.03
-4b,04b_build_tariff_exposure.R,Tariff exposure by unit,0,0.1
-5,05_build_panel.R,Analysis panels,0,0.04
-5b,05b_build_leads_panel.R,"Leads panel, 1992-2024",0,0.03
-6,06_replication_gate.R,Part I replication and bridge,0,0.09
-6b,06b_autor_replication.R,Autor et al. Table 5 replication,0,0.03
-6c,06c_inference.R,Inference tool (wild cluster bootstrap),0,0.05
-7a,07a_design_comparison.R,"Design comparison, 2000-2020",0,0.12
-7b,07b_primary_inference.R,Primary-design inference,0,0.08
-7c,07c_tariff_check.R,"Tariff check, 2000-2020",0,0.05
-8a,08a_frozen_test.R,Frozen 2024 test,0,0.05
-8b,08b_event_study.R,"Event study, 1992-2024",0,0.11
-8c,08c_design_b.R,Design B long differences,0,0.11
-8d,08d_robustness.R,Robustness rows (cross-section),0,0.29
-8e,08e_robustness_panel.R,Robustness rows (panel),0,0.15
-9,09_figures.R,Figures,0,0.12
+2,02_clean_returns.R,"Clean MIT returns, unit crosswalk",0,0.21
+3,03_build_covariates.R,"Covariates (NHGIS, SAIPE, BEA)",0,0.46
+2b,02b_vote_fixes.R,"Vote fixes (NY fusion, FEC adjudication)",0,0.24
+4,04_build_exposure.R,China trade exposure by unit,0,0.07
+4b,04b_build_tariff_exposure.R,Tariff exposure by unit,0,0.18
+5,05_build_panel.R,Analysis panels,0,0.08
+5b,05b_build_leads_panel.R,"Leads panel, 1992-2024",0,0.06
+6,06_replication_gate.R,Part I replication and bridge,0,0.19
+6b,06b_autor_replication.R,Autor et al. Table 5 replication,0,0.06
+6c,06c_inference.R,Inference tool (wild cluster bootstrap),0,0.11
+7a,07a_design_comparison.R,"Design comparison, 2000-2020",0,0.22
+7b,07b_primary_inference.R,Primary-design inference,0,0.14
+7c,07c_tariff_check.R,"Tariff check, 2000-2020",0,0.11
+8a,08a_frozen_test.R,Frozen 2024 test,0,0.09
+8b,08b_event_study.R,"Event study, 1992-2024",0,0.23
+8c,08c_design_b.R,Design B long differences,0,0.22
+8d,08d_robustness.R,Robustness rows (cross-section),0,0.52
+8e,08e_robustness_panel.R,Robustness rows (panel),0,0.31
+9,09_figures.R,Figures,0,0.37

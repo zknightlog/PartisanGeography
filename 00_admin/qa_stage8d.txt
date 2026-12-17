@@ -1,5 +1,5 @@
 Stage 8d QA log (robustness rows; listed in Pre-Spec Sections 7 and 10)
-Run: 2026-12-14 23:58
+Run: 2026-12-16 20:40
 fwildclusterboot 0.14.3 | fixest 0.14.0
 
 ## 1. Vote sources against the fixed MIT returns

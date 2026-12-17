@@ -1,5 +1,5 @@
 Stage 4b QA log (tariff exposure, Blanchard, Bown and Chor 2024)
-Run: 2026-12-14 23:57
+Run: 2026-12-16 20:38
 
 ## 1. BBC county file (empty fips and Alaska dropped)
 # A tibble: 1 × 3
