@@ -27,6 +27,7 @@ Unit: percentage points of Republican two-party vote share per standard deviatio
 - **Most of the raw gradient follows education**. Without the education and Hispanic-share slopes, β(2024) is 1.62 (interval [−0.17 to 3.26], bootstrap *p* = 0.075). However, with the slopes β(2024) is 0.50. So about 7-% of the raw trade gradient followswith counties' 2000 education and Hispanic share (about 60% in 2020). The gap between the two models built up from 2004 to 2016. The slopes explain the level but not the change: Δ is −0.15 without them (interval −0.55 to +0.34) and −0.22 with them.
 - **Implications for 2024 claims**. With 49 state clusters, the smallest change this test can reliably detect is about 0.68 points per SD. A smaller change is not something county data can show, so county-level claims that 2024 either solidified or undid the "China shock" vote require more than this data can reliably support.
 - **Robustness rows and the Weakened outcome**. Of the 13 robustness rows with a fixed threshold, 12 read Inconclusive. The unweighted row reads as Held (Δ = +0.009, interval [−0.170, 0.186]).
+- **Pre-specification**. The estimates here were all pre-specified and my explanations about what the interval rulings, the 2016-2024 change regression, and the comparison with pre-2016 elections are descriptions I added after seeing the results.
 
 ![Event study of the trade gradient, 1992-2024](03_analysis/figures/event_study.png)
 
