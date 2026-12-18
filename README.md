@@ -1,14 +1,16 @@
-# Did the trade-exposure gradient keep rising after 2016? A bounded test with 2024 data.
+# Did the Trade Shift Survive the 2024 Election? A Bounded Test of County Presidential Voting, 2000-2024
 
-*Did the link between Chinese import exposure and Republican presidential vote share continue into 2024?*
+*Did the link between Chinese import exposure and Republican presidential vote share hold from 2020 to 2024?*
 
-In the 2000s, Chinese import competition hit the industries of some US counties much harder than others. Autor, Dorn, Hanson, and Majlesi (2020) find that the most exposed counties shifted toward Republicans in later elections. My earlier project, *Density and Division* (noted here as Part I, covering 1992-2020), estimated an almost identiacal trade gradient. Its main coefficient reproduces their findings, however it was not statistically significant under state-clustered errors (p ≈ 0.28). Based on the span of my data in the previous project it seemed to show a 2012 realignment between Republican voters and trade exposure. 
+In the 2000s, Chinese import competition hit the industries of some US counties much harder than others. Autor, Dorn, Hanson, and Majlesi (2020) find that the most exposed counties shifted toward Republicans in later elections. My earlier project, *Density and Division* (noted here as Part I, covering 1992-2020), estimated a trade gradient going in the same direction. Based on the span of my data in the previous project it seemed to show a 2012 realignment between Republican voters and trade exposure. However it was not statistically significant under state-clustered errors (p ≈ 0.28). That is why this project tests the change in the gradient between two elections rather than its level, the same counties appear in both elections, so most of the county-level noise cancels out.
 
-This project adds the 2024 election to see how this trade gradient continued. I wrote the model, test, limits, and how to interpret the result before I ran any estimate with 2024 votes. I committed them to this repository on December 4, 2026 (commit `123182b`). A tariff addendum followed on December 7, 2026 (commit `30ba5c3`), also before any 2024 estimate. The full pre-specification is in [prespec.md](prespec.md).
+This project adds the 2024 election to ask whether this trade gradient held at its 2020 size. I wrote the model, test, limits, and how to interpret the result before I ran any estimate with 2024 votes. I committed them to this repository on December 4, 2026 (commit `123182b`). A tariff addendum followed on December 7, 2026 (commit `30ba5c3`), also before any 2024 estimate. The full pre-specification is in [prespec.md](prespec.md).
 
 ## Results:
 
-The change in the trade gradient from 2020 to 2024 is -0.22 points per SD of exposture, with a 95% interval of -0.60 to +0.28. This interval includes bot no change and a loss of half the 20202 gradient, so based on the parameters set in the pre-specification, it returns as Inconclusive. The design could only reliably detect changes about twice the size of the threshold, so this is all that the data can say. The following table shows the results of each test. 
+2024 did not erase the trade gradient, nor did it cause it to grow by much. Whether it remained at its 2020 level is beyond what county data can tell. 
+
+From 2020 to 2024 the gradient changed by -0.22 points per SD of exposure (95% interval [-0.60 to +0.28]). This rules out losing all of the 2020 gradient (0.72) and rules out a gain of more than about 40%. However, it can't tell "no change" apart from "lost half," so the reading based on the parameters created when writing the pre-specification is Inconclusive. This was an expected outcome from the power analysis, if nothing changed, Inconclusive was the most likely result (about 2 in 3).
 
 | Estimate (primary model) | Value | 95% bootstrap interval | Role |
 |---|---|---|---|
@@ -18,13 +20,13 @@ The change in the trade gradient from 2020 to 2024 is -0.22 points per SD of exp
 
 Unit: percentage points of Republican two-party vote share per standard deviation (SD) of trade exposure. This samples 3,079 county units grouped into 49 state clusters.
 
-### What the results show:
+### What the data shows:
 
-- **The estimate fell, but the data cannot confirm the fall**. The trade gradient fell from 0.72 in 2020 to 0.50 in 2024. The interval for the change goes from −0.60 to +0.28.
-- **The interval**. It includes zero, which means no change. It also includes values below −0.358, which means a loss of more than half of the 2020 trade gradient. The fixed threshold considers this Inconclusive.
-- **Expected outcome in power analysis**. With 49 state clusters, the test has low power. If the trade gradient did not change at all, the probability of an Inconclusive reading was about 66%. 
-- **No robustness rows show Weakened**. Of the 13 robustness rows with a fixed threshold, 12 read Inconclusive. The unweighted row reads Held (Δ = +0.009, interval [−0.170, 0.186]).
-- **Design B outcome**. The long-difference model of Autor et al. (2020) also finds that exposed counties moved more toward Republicans from 2000 to 2024 than similar counties.
+- **The 2020-2024 change is bounded**. The estimate fell from 0.72 to 0.50, and the interval for the change is wide (−0.60 to +0.28). What it does say is that the drop was smaller than the whole 2020 gradient, and any gain was under roughly 40%. This describes the interval only (see "Why a strict threshold?" under [Fixed reading and power analysis](#fixed-reading-and-power-analysis)).
+- **Long-run differences remain**. In the long-difference model of Autor et al. (Design B), exposed counties moved more toward Republicans from 2000 to 2024 than similar counties: 2.50 (*p* = 0.027), and 2.69 with tariff controls (*p* = 0.024). The same estimate through 2016 was 1.73 (*p* = 0.055). In the primary model, the 2024 estimate (0.50) is higher than every election before 2016, but its own interval includes zero. Design B clusters by 722 commuting zones instead of 49 states, which is a part of why it reaches significance, so it will remain as a backing for the primary model.
+- **Most of the raw gradient follows education**. Without the education and Hispanic-share slopes, β(2024) is 1.62 (interval [−0.17 to 3.26], bootstrap *p* = 0.075). However, with the slopes β(2024) is 0.50. So about 7-% of the raw trade gradient followswith counties' 2000 education and Hispanic share (about 60% in 2020). The gap between the two models built up from 2004 to 2016. The slopes explain the level but not the change: Δ is −0.15 without them (interval −0.55 to +0.34) and −0.22 with them.
+- **Implications for 2024 claims**. With 49 state clusters, the smallest change this test can reliably detect is about 0.68 points per SD. A smaller change is not something county data can show, so county-level claims that 2024 either solidified or undid the "China shock" vote require more than this data can reliably support.
+- **Robustness rows and the Weakened outcome**. Of the 13 robustness rows with a fixed threshold, 12 read Inconclusive. The unweighted row reads as Held (Δ = +0.009, interval [−0.170, 0.186]).
 
 ![Event study of the trade gradient, 1992-2024](03_analysis/figures/event_study.png)
 
@@ -39,9 +41,9 @@ The years 1992 and 1996 are placebo years. They come before the trade shock, so 
 
 ### Cautions:
 
-1. The intervals for β(2020) and β(2024) both include zero. The model without education and Hispanic-share slopes gives a larger β(2024) of 1.62 (bootstrap *p* = 0.075). The slopes give an explanation for much of the level of the trade gradient, but do not say much about the change. Δ is −0.219 with the slopes and −0.154 without them. The gap between the two models grew from 2004 to 2016.
+1. The intervals for β(2020) and β(2024) both include zero. The change is measured much more tightly than either level, which is why Δ is the primary test (see "Why Δ and not β(2024)?" under Key terms).
 2. The 1992 coefficient is −0.55 (bootstrap *p* = 0.19). The joint test of the two placebo years do not reject the null hypothesis (*p* = 0.23). The negative sign here suggests that exposed counties already moved toward Republicans from 1992 to 2000, even before the trade shock.
-3. County data cannot separate lasting realignment for an effect that is specific to Trump. Trump shows up on the ballot in three elections, 2016, 2020, and 2024, the one comparison without Trump, 2008-2012, shows almost no change (−0.067).
+3. County data cannot separate lasting realignment from an effect that is specific to Trump. Trump shows up on the ballot in three elections, 2016, 2020, and 2024, the one comparison without Trump, 2008-2012, shows almost no change (−0.067).
 4. With 722 commuting zone clusters, the interval for the change is [−0.437, 0.018]. The estimate (−0.219) is still above the −0.358 threshold, so it remains inconclusive.
 
 ## Background:
@@ -93,7 +95,7 @@ Before beginning analysis of the 2024 data, I set some parameters for the readin
 
 Held requires an estimate of Δ above about +0.12. Weakened needs an estimate below about −0.47.
 
-**Why a strict threshold**? I chose a stricter threshold because a looser Held parameter (lower end above −0.716) would give the Held outcome more often when the true change is zero, but would also give about 30% of true halvings the Held outcome.
+**Why a strict threshold**? I chose a stricter threshold because a looser Held parameter (lower end above −0.716) would give the Held outcome more often when the true change is zero, but would also give about 30% of true halvings the Held outcome. The primary interval's lower end (−0.598) is above −0.716, so the looser parameter would have been Held. I decided not to continue with that parameter before running any 2024 estimate, so the reading stays Inconclusive.
 
 **Why no "Absorbed" result**? Originally this project was to have an Absorbed reading. It compared β(2024) with and without the education and Hispanic-share slopes. However, the conditions for the Absorbed result were already true in the 2020 data, so it could not be tested for 2024. The pre-specification explains the replacement with an interpretation row.
 
@@ -149,7 +151,7 @@ Design B extends Table 5 of Autor et al. (2020) to 2024. The outcome is the chan
 | 2016-2024 | MIT, with fixes | 0.110 (SE 0.536) | 0.769 (SE 0.423, *p* = 0.070) |
 | 2000-2024, with tariff controls | MIT, with fixes | | 2.694 (SE 1.193, *p* = 0.024) |
 
-Column 6 adds the full controls of Autor et al. (industry, 1992 and 1996 votes, division dummies, and demographics). The check reproduces their published estimate of 1.708. In this column the change from 2016 to 2024 is positive (+0.77). The primary model also gives a positive change for this period (β(2024)(0.497) − β(2016)(0.285) = +0.21). The negative Δ of the fixed threshold test covers only 2020 to 2024.
+Column 6 adds the full controls of Autor et al. (industry, 1992 and 1996 votes, division dummies, and demographics). The check reproduces their published estimate of 1.708. In this column the change from 2016 to 2024 is positive (+0.77). The primary model also gives a positive change for this period (β(2024)(0.497) − β(2016)(0.285) = +0.21). The negative Δ of the fixed threshold test covers only 2020 to 2024. The 2016-2020 comparison was not the pre-specified test, but I decided to report it here as context.
 
 ## Repository layout:
 
@@ -235,4 +237,4 @@ The full citations are in the write-up. TODO
 
 ## Author 
 
-TODO
+This was created as an independent research project at
