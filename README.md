@@ -238,4 +238,4 @@ The full citations are in the write-up. TODO
 
 ## Author 
 
-This was created as an independent research project at
+This was created as an independent research project at George Fox University under the guidance of Dr. Ryan Dearinger. 
